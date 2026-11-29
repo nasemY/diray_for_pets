@@ -1,0 +1,66 @@
+<%- include('./include/_header') %>
+
+<main class="pet-main">
+
+    <a href="/pets/<%= pet._id %>" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i> 반려동물 홈
+    </a>
+
+    <div class="diary-heading">
+        <div>
+            <h1><%= pet.name %>의 일상 · 여행 기록</h1>
+            <p>함께한 소중한 순간을 기록해 보세요.</p>
+        </div>
+        <a href="/pets/<%= pet._id %>/diaries/add" class="green-btn">
+            <i class="fa-solid fa-plus"></i> 기록 작성
+        </a>
+    </div>
+
+    <% if (diaries.length === 0) { %>
+
+        <section class="summary-panel">
+            <p>등록된 기록이 없습니다.</p>
+        </section>
+
+    <% } else { %>
+
+        <div class="diary-grid">
+                    <% diaries.forEach(diary => { %>
+                        <a href="/pets/<%= pet._id %>/diaries/<%= diary._id %> "class="diary-card">
+                            <div class="diary-photo">
+            <% if (diary.images && diary.images.length > 0) { %>
+                <img src="<%= diary.images[0] %>" alt="<%= diary.title %>">
+            <% } else { %>
+                <i class="fa-regular fa-image"></i>
+            <% } %>
+
+        </div>
+
+                    <div class="diary-info">
+
+                        <span class="diary-category">
+                            <%= diary.category %>
+                        </span>
+
+                        <h2><%= diary.title %></h2>
+
+                        <p><%= diary.content %></p>
+
+                        <div class="diary-meta">
+                            <span><%= diary.authorName %></span>
+                            <span><%= diary.date %></span>
+                        </div>
+
+                    </div>
+
+                </a>
+
+            <% }); %>
+
+        </div>
+
+    <% } %>
+
+</main>
+
+<%- include('./include/_footer') %>

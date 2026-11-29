@@ -1,0 +1,74 @@
+<%- include('./include/_header') %>
+
+<main class="form-page">
+
+    <a href="/family" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i> 우리 가족 홈
+    </a>
+
+    <section class="form-panel">
+
+        <h2>반려동물 등록</h2>
+        <p>우리 가족의 새로운 반려동물을 등록해 주세요.</p>
+
+        <form action="/pets/add" method="POST"
+              enctype="multipart/form-data">
+
+            <div class="form-group">
+                <label>프로필 사진</label>
+                <input type="file" name="photo" accept="image/*">
+            </div>
+
+            <div class="form-group">
+                <label>이름</label>
+                <input type="text" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label>동물 종류</label>
+                <select name="species">
+                    <option value="강아지">강아지</option>
+                    <option value="고양이">고양이</option>
+                    <option value="기타">기타</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>품종</label>
+                <input type="text" name="breed">
+            </div>
+
+            <div class="form-group">
+                <label>성별</label>
+                <select name="gender">
+                    <option value="여아">여아</option>
+                    <option value="남아">남아</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>생일</label>
+                <input type="date" name="birthday">
+            </div>
+
+            <div class="form-group">
+                <label>체중(kg)</label>
+                <input type="number" name="weight" step="0.1" min="0">
+            </div>
+
+            <div class="form-group">
+                <label>특이사항</label>
+                <textarea name="note" rows="3"></textarea>
+            </div>
+
+            <button type="submit" class="green-btn modal-submit">
+                등록하기
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
+
+<%- include('./include/_footer') %>
