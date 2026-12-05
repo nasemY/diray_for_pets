@@ -1,0 +1,53 @@
+<%- include('./include/_header') %>
+
+<main class="pet-main">
+    <a href="/family" class="back-link">
+        ← 우리 가족 홈
+    </a>
+    <div class="diary-heading">
+        <div>
+            <h1>설정</h1>
+            <p>발자국 이용 환경을 관리하세요.</p>
+        </div>
+    </div>
+    <div class="feed-list">
+        <a href="/mypage" class="feed-card">
+            <div class="feed-content">
+                <h2>
+                    <i class="fa-solid fa-user"></i>
+                    회원 정보 관리
+                </h2>
+                <p>이름 및 비밀번호 변경</p>
+            </div>
+        </a>
+        <a href="/family/members" class="feed-card">
+            <div class="feed-content">
+                <h2>
+                    <i class="fa-solid fa-users"></i>
+                    가족 관리
+                </h2>
+                <p>가족 구성원 및 초대 코드 관리</p>
+            </div>
+        </a>
+        <a href="/notifications" class="feed-card">
+            <div class="feed-content">
+                <h2>
+                    <i class="fa-solid fa-bell"></i>
+                    알림
+                </h2>
+                <p>가족 소식 및 일정 알림 확인</p>
+            </div>
+        </a>
+        <a href="/logout" class="feed-card">
+            <div class="feed-content">
+                <h2>
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    로그아웃
+                </h2>
+                <p>현재 계정에서 로그아웃합니다.</p>
+            </div>
+        </a>
+    </div>
+</main>
+
+<%- include('./include/_footer') %>

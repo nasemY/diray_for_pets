@@ -1,0 +1,15 @@
+<%- include('./include/_header') %>
+
+<main class="error-page">
+    <section class="form-panel error-card">
+        <i class="fa-solid fa-paw"></i>
+        <h1><%= statusCode %></h1>
+        <h2><%= message %></h2>
+        <p>아래 버튼을 눌러 가족 홈으로 이동해 주세요.</p>
+        <a href="/family" class="green-btn">
+            가족 홈으로 이동
+        </a>
+    </section>
+</main>
+
+<%- include('./include/_footer') %>

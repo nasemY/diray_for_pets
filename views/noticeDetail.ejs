@@ -1,0 +1,36 @@
+<%- include('./include/_header') %>
+
+<main class="form-page">
+    <a href="/notices" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i> 게시물 목록
+    </a>
+    <section class="form-panel">
+        <span class="diary-category">
+            <%= notice.category %>
+        </span>
+        <h1><%= notice.title %></h1>
+        <div class="detail-meta">
+            <span>
+                <i class="fa-solid fa-user"></i>
+                <%= notice.name %>
+            </span>
+            <span><%= notice.date %></span>
+        </div>
+        <div class="detail-content"><%= notice.content %></div>
+        <div class="detail-actions">
+            <a href="/notices/<%= notice._id %>/edit"
+            class="green-btn">
+                <i class="fa-solid fa-pen"></i> 게시물 수정
+            </a>
+            <form action="/notices/<%= notice._id %>?_method=DELETE"
+                method="POST"
+                onsubmit="return confirm('게시물을 삭제하시겠습니까?');">
+                <button type="submit" class="delete-btn">
+                    <i class="fa-solid fa-trash"></i> 게시물 삭제
+                </button>
+            </form>
+        </div>
+    </section>
+</main>
+
+<%- include('./include/_footer') %>

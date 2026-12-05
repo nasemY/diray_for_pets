@@ -1,0 +1,46 @@
+<%- include('./include/_header') %>
+
+<main class="pet-main">
+    <a href="/family" class="back-link">
+        ← 우리 가족 홈
+    </a>
+    <div class="diary-heading">
+        <div>
+            <h1>우리 가족 관리</h1>
+            <p>함께 반려동물을 돌보는 가족을 관리해 보세요.</p>
+        </div>
+    </div>
+    <section class="summary-panel">
+        <h2>
+            <i class="fa-solid fa-users"></i>
+            가족 구성원 (<%= members.length %>명)
+        </h2>
+        <% members.forEach(member => { %>
+            <div class="family-member-row">
+                <div class="family-member-info">
+                    <i class="fa-solid fa-circle-user"></i>
+                    <strong><%= member.name %></strong>
+                </div>
+                <span class="member-role">
+                    <%= member.role %>
+                </span>
+            </div>
+        <% }); %>
+    </section>
+    <section class="summary-panel invite-panel">
+        <h2>
+            <i class="fa-solid fa-user-plus"></i>
+            가족 초대하기
+        </h2>
+        <p>초대 코드를 가족에게 공유해 주세요.</p>
+        <div class="invite-code-box">
+            <strong id="inviteCode"><%= inviteCode %></strong>
+            <button type="button" id="copyInviteCode"
+                    class="green-btn">
+                <i class="fa-solid fa-copy"></i> 코드 복사
+            </button>
+        </div>
+    </section>
+</main>
+
+<%- include('./include/_footer') %>

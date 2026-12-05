@@ -1,13 +1,10 @@
 <%- include('./include/_header') %>
 
 <main class="form-page">
-
     <a href="/pets/<%= pet._id %>" class="back-link">
         <i class="fa-solid fa-arrow-left"></i> 반려동물 홈
     </a>
-
     <section class="form-panel">
-
         <h2>반려동물 프로필 수정</h2>
         <p><%= pet.name %>의 정보를 수정합니다.</p>
 
@@ -29,15 +26,17 @@
                 <label>동물 종류</label>
                 <select name="species">
                     <option value="강아지"
-                        <%= pet.species === "강아지" ? "selected" : "" %>>
+                        <% if (pet.species === "강아지") { %>selected<% } %>>
                         강아지
                     </option>
+
                     <option value="고양이"
-                        <%= pet.species === "고양이" ? "selected" : "" %>>
+                        <% if (pet.species === "고양이") { %>selected<% } %>>
                         고양이
                     </option>
+
                     <option value="기타"
-                        <%= pet.species === "기타" ? "selected" : "" %>>
+                        <% if (pet.species === "기타") { %>selected<% } %>>
                         기타
                     </option>
                 </select>
@@ -53,11 +52,12 @@
                 <label>성별</label>
                 <select name="gender">
                     <option value="여아"
-                        <%= pet.gender === "여아" ? "selected" : "" %>>
+                        <% if (pet.gender === "여아") { %>selected<% } %>>
                         여아
                     </option>
+
                     <option value="남아"
-                        <%= pet.gender === "남아" ? "selected" : "" %>>
+                        <% if (pet.gender === "남아") { %>selected<% } %>>
                         남아
                     </option>
                 </select>
@@ -83,6 +83,17 @@
 
             <button type="submit" class="green-btn modal-submit">
                 수정하기
+            </button>
+
+        </form>
+
+        <form action="/pets/<%= pet._id %>?_method=DELETE"
+            method="POST"
+            class="pet-delete-form"
+            onsubmit="return confirm('정말 반려동물을 삭제하시겠습니까?');">
+
+            <button type="submit" class="delete-btn">
+                <i class="fa-solid fa-trash"></i> 반려동물 삭제
             </button>
 
         </form>

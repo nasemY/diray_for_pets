@@ -1,0 +1,27 @@
+<%- include('./include/_header') %>
+
+<main class="form-page">
+    <a href="/anniversaries" class="back-link">
+        ← 기념일 목록
+    </a>
+    <section class="form-panel">
+        <h1>기념일 등록</h1>
+        <p>가족의 소중한 기념일을 등록해 주세요.</p>
+        <form action="/anniversaries/add" method="POST">
+            <div class="form-group">
+                <label>기념일 이름</label>
+                <input type="text" name="name"
+                       placeholder="예: 두부 생일" required>
+            </div>
+            <div class="form-group">
+                <label>날짜</label>
+                <input type="date" name="date" required>
+            </div>
+            <button type="submit" class="green-btn modal-submit">
+                등록하기
+            </button>
+        </form>
+    </section>
+</main>
+
+<%- include('./include/_footer') %>

@@ -18,17 +18,14 @@
             <div class="form-group">
                 <label>기록 분류</label>
                 <select name="category">
-
                     <option value="일상"
-                        <%= diary.category === "일상" ? "selected" : "" %>>
+                        <% if (diary.category === "일상") { %>selected<% } %>>
                         일상
                     </option>
-
                     <option value="여행"
-                        <%= diary.category === "여행" ? "selected" : "" %>>
+                        <% if (diary.category === "여행") { %>selected<% } %>>
                         여행
                     </option>
-
                 </select>
             </div>
 

@@ -1,0 +1,57 @@
+<%- include('./include/_header') %>
+
+<main class="pet-main">
+    <a href="/family" class="back-link">
+        ← 우리 가족 홈
+    </a>
+    <div class="diary-heading">
+        <div>
+            <h1>알림</h1>
+            <p>읽지 않은 알림 <%= unreadCount %>개</p>
+        </div>
+    </div>
+    <div class="feed-list">
+        <% if (notifications.length === 0) { %>
+            <section class="summary-panel">
+                <%- include('./include/_empty', {
+                    message: "새로운 알림이 없습니다."
+                }) %>
+            </section>
+        <% } else { %>
+            <% notifications.forEach(notification => { %>
+                <div class="feed-card">
+                    <div class="feed-content">
+                        <span class="diary-category">
+                            <% if (notification.isRead) { %>
+                                읽음
+                            <% } else { %>
+                                새 알림
+                            <% } %>
+                        </span>
+                        <h2>
+                            <i class="fa-regular fa-bell"></i>
+                            <%= notification.title %>
+                        </h2>
+                        <p><%= notification.content %></p>
+                        <div class="diary-meta">
+                            <span><%= notification.date %></span>
+                        </div>
+                        <a href="<%= notification.url %>" class="more-link">
+                            자세히 보기 →
+                        </a>
+                    </div>
+                    <% if (notification.isRead === false) { %>
+                        <form action="/notifications/<%= notification._id %>?_method=PUT"
+                              method="POST">
+                            <button type="submit" class="green-btn">
+                                읽음 처리
+                            </button>
+                        </form>
+                    <% } %>
+                </div>
+            <% }); %>
+        <% } %>
+    </div>
+</main>
+
+<%- include('./include/_footer') %>

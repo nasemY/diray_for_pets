@@ -1,132 +1,95 @@
 <%- include('./include/_header') %>
 
 <main class="pet-main">
-
     <a href="/pets/<%= pet._id %>" class="back-link">
         <i class="fa-solid fa-arrow-left"></i> 반려동물 홈
     </a>
-
     <div class="diary-heading">
         <div>
             <h1><%= pet.name %>의 성장 기록</h1>
             <p>반려동물의 성장 과정을 확인해 보세요.</p>
         </div>
         <a href="/pets/<%= pet._id %>/growth/add" class="green-btn">
-            <i class="fa-solid fa-plus"></i> 성장 기록 추가
+            + 성장 기록 추가
         </a>
     </div>
 
-    <div class="growth-chart-grid">
+    <% if (records.length > 0) { %>
+        <div class="growth-chart-grid">
+            <!-- 체중 그래프 -->
+            <section class="summary-panel">
+                <h2>
+                    <i class="fa-solid fa-weight-scale"></i> 체중 변화
+                </h2>
+                <div class="growth-chart-box">
+                    <canvas id="weightChart"
+                        data-labels="<%= chartDates %>"
+                        data-values="<%= weightValues %>">
+                    </canvas>
+                </div>
+            </section>
 
-    <!-- 체중 그래프 -->
+            <!-- 키 그래프 -->
+            <section class="summary-panel">
+                <h2>
+                    <i class="fa-solid fa-ruler-vertical"></i> 키 변화
+                </h2>
+                <div class="growth-chart-box">
+                    <canvas id="heightChart"
+                        data-labels="<%= chartDates %>"
+                        data-values="<%= heightValues %>">
+                    </canvas>
+                </div>
+            </section>
+        </div>
+    <% } %>
+
+    <!-- 성장 기록 내역 -->
     <section class="summary-panel">
-
-        <h2>
-            <i class="fa-solid fa-weight-scale"></i> 체중 변화
-        </h2>
-
-        <% if (records.length === 0) { %>
-
-            <p>등록된 기록이 없습니다.</p>
-
-        <% } else { %>
-
-            <div class="growth-bars">
-
-                <% records.forEach(record => { %>
-
-                    <div class="growth-bar-column">
-
-                        <strong><%= record.weight %>kg</strong>
-
-                        <div class="growth-bar-track">
-                            <div class="growth-bar"
-                                 style="height: <%= record.weight / maxWeight * 100 %>%;">
-                            </div>
-                        </div>
-
-                        <span class="growth-date">
-                            <%= record.date %>
-                        </span>
-
-                    </div>
-
-                <% }); %>
-
-            </div>
-
-        <% } %>
-
-    </section>
-
-    <!-- 키 그래프 -->
-    <section class="summary-panel">
-
-        <h2>
-            <i class="fa-solid fa-ruler-vertical"></i> 키 변화
-        </h2>
-
-        <% if (records.length === 0) { %>
-
-            <p>등록된 기록이 없습니다.</p>
-
-        <% } else { %>
-
-            <div class="growth-bars">
-                <% records.forEach(record => { %>
-                    <div class="growth-bar-column">
-                        <strong><%= record.height %>cm</strong>
-                        <div class="growth-bar-track">
-                            <div class="growth-bar height-bar"
-                                 style="height: <%= record.height / maxHeight * 100 %>%;">
-                            </div>
-                        </div>
-                        <span class="growth-date">
-                            <%= record.date %>
-                        </span>
-                    </div>
-                <% }); %>
-            </div>
-        <% } %>
-    </section>
-</div>
-
-    <section class="summary-panel">
-
         <h2>
             <i class="fa-solid fa-chart-simple"></i> 성장 기록 내역
         </h2>
-
         <% if (records.length === 0) { %>
-
-            <p>등록된 성장 기록이 없습니다.</p>
-
+            <%- include('./include/_empty', { message: "등록된 성장 기록이 없습니다." }) %>
         <% } else { %>
-
-            <table class="growth-table">
-                <thead>
-                    <tr>
-                        <th>측정 날짜</th>
-                        <th>체중</th>
-                        <th>키</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <% records.forEach(record => { %>
-                        <tr>
-                            <td><%= record.date %></td>
-                            <td><%= record.weight %>kg</td>
-                            <td><%= record.height %>cm</td>
-                        </tr>
-                    <% }); %>
-                </tbody>
-            </table>
-
+            <div class="care-table-wrap">
+    <table class="growth-table">
+        <thead>
+            <tr>
+                <th>측정 날짜</th>
+                <th>체중</th>
+                <th>키</th>
+                <th>관리</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% records.forEach(record => { %>
+                <tr>
+                    <td><%= record.date %></td>
+                    <td><%= record.weight %>kg</td>
+                    <td><%= record.height %>cm</td>
+                    <td>
+                        <div class="care-actions">
+                            <a href="/pets/<%= pet._id %>/growth/<%= record._id %>/edit"
+                               class="green-btn">
+                                수정
+                            </a>
+                            <form action="/pets/<%= pet._id %>/growth/<%= record._id %>?_method=DELETE"
+                                  method="POST">
+                                <button type="submit" class="delete-btn">
+                                    삭제
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            <% }); %>
+        </tbody>
+    </table>
+</div>
         <% } %>
-
     </section>
-
 </main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 
 <%- include('./include/_footer') %>

@@ -19,15 +19,14 @@
     <% if (diaries.length === 0) { %>
 
         <section class="summary-panel">
-            <p>등록된 기록이 없습니다.</p>
+            	<%- include('./include/_empty', { message: "등록된 기록이 없습니다." }) %>
         </section>
 
     <% } else { %>
 
         <div class="diary-grid">
                     <% diaries.forEach(diary => { %>
-                        <a href="/pets/<%= pet._id %>/diaries/<%= diary._id %> "class="diary-card">
-                            <div class="diary-photo">
+                        <a href="/pets/<%= pet._id %>/diaries/<%= diary._id %>" class="diary-card">                            <div class="diary-photo">
             <% if (diary.images && diary.images.length > 0) { %>
                 <img src="<%= diary.images[0] %>" alt="<%= diary.title %>">
             <% } else { %>

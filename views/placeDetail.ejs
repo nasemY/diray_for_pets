@@ -1,0 +1,41 @@
+<%- include('./include/_header') %>
+
+<main class="form-page">
+    <a href="/places" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i> 장소 목록
+    </a>
+    <section class="form-panel">
+        <span class="diary-category">
+            <%= place.category %>
+        </span>
+        <h1><%= place.name %></h1>
+        <div class="detail-meta">
+            <span>
+                <i class="fa-solid fa-user"></i>
+                <%= place.authorName %>
+            </span>
+            <span><%= place.region %></span>
+        </div>
+        <h3>주소</h3>
+        <p><%= place.address %></p>
+        <h3>장소 소개 및 방문 후기</h3>
+        <p><%= place.description %></p>
+        <h3>이용 시 주의사항</h3>
+        <div class="place-precaution">
+            <%= place.precautions %>
+        </div>
+        <div class="detail-actions">
+            <a href="/places/<%= place._id %>/edit" class="green-btn">
+                <i class="fa-solid fa-pen"></i> 장소 수정
+            </a>
+            <form action="/places/<%= place._id %>?_method=DELETE"
+                method="POST">
+                <button type="submit" class="delete-btn">
+                    <i class="fa-solid fa-trash"></i> 장소 삭제
+                </button>
+            </form>
+        </div>
+    </section>
+</main>
+
+<%- include('./include/_footer') %>

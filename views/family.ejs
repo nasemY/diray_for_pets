@@ -5,6 +5,9 @@
     <section class="intro">
         <h1>우리 가족의 소중한 일상</h1>
         <p>반려동물을 선택하고 가족의 소식을 함께 확인하세요.</p>
+        <a href="/feed" class="green-btn feed-link">
+            <i class="fa-solid fa-book-open"></i> 가족 통합 피드
+        </a>
     </section>
 
     <!-- 반려동물 가족증 -->
@@ -54,17 +57,21 @@
 
         <!-- 가족 공지 및 소통 -->
         <section class="summary-panel">
-            <h2><i class="fa-solid fa-bullhorn"></i> 가족 공지 · 소통</h2>
-
+            <h2>
+                <i class="fa-solid fa-bullhorn"></i> 가족 공지 · 소통
+            </h2>
             <% notices.forEach(notice => { %>
                 <div class="notice-item">
                     <i class="fa-solid fa-circle-user"></i>
                     <span>
-                        <strong><%= notice.name %></strong>: 
+                        <strong><%= notice.name %></strong>:
                         <%= notice.content %>
                     </span>
                 </div>
             <% }); %>
+            <a href="/notices" class="more-link">
+                더보기 →
+            </a>
         </section>
 
         <!-- 장소 공유 -->
@@ -76,6 +83,9 @@
                     <i class="fa-solid fa-mug-hot"></i>
                     <p>강아지 동반 카페</p>
                 </div>
+                <a href="/places" class="more-link">
+                    장소 더보기 →
+                </a>
 
                 <div class="place-card">
                     <i class="fa-solid fa-tree"></i>
@@ -97,6 +107,9 @@
                     </div>
                 <% }); %>
             </div>
+            <a href="/family/members" class="more-link">
+                가족 관리 및 초대 →
+            </a>
         </section>
 
         <!-- 기념일 -->
@@ -110,6 +123,9 @@
                     <span><%= item.date %></span>
                 </div>
             <% }); %>
+            <a href="/anniversaries" class="more-link">
+                기념일 관리 →
+            </a>
         </section>
 
     </div>

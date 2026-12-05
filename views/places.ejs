@@ -1,0 +1,82 @@
+<%- include('./include/_header') %>
+
+<main class="pet-main">
+    <a href="/family" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i> 우리 가족 홈
+    </a>
+    <div class="diary-heading">
+        <div>
+            <h1>함께 가기 좋은 장소</h1>
+            <p>반려동물과 방문할 수 있는 장소를 공유해 보세요.</p>
+        </div>
+        <a href="/places/add" class="green-btn">
+            + 장소 등록
+        </a>
+    </div>
+
+    <!-- 장소 검색 -->
+    <section class="summary-panel place-search-panel">
+        <form action="/places" method="GET" class="place-search">
+            <select name="category">
+                <% ["전체", "카페", "공원", "숙소", "식당"].forEach(category => { %>
+                    <option value="<%= category %>"
+                        <% if (selectedCategory === category) { %>selected<% } %>>
+                        <%= category %>
+                    </option>
+                <% }); %>
+            </select>
+            <select name="region">
+                <% ["전체", "경북", "부산", "서울", "기타"].forEach(region => { %>
+                    <option value="<%= region %>"
+                        <% if (selectedRegion === region) { %>selected<% } %>>
+                        <%= region %>
+                    </option>
+                <% }); %>
+            </select>
+            <input type="text" name="keyword"
+                   placeholder="장소 이름 또는 주소 검색"
+                   value="<%= keyword %>">
+            <button type="submit" class="green-btn">검색</button>
+            <a href="/places" class="more-link">초기화</a>
+        </form>
+    </section>
+
+    <!-- 장소 목록 -->
+    <% if (places.length === 0) { %>
+        <section class="summary-panel">
+            <%- include('./include/_empty', {
+                message: "검색 조건에 맞는 장소가 없습니다."
+            }) %>
+        </section>
+    <% } else { %>
+        <div class="place-list-grid">
+            <% places.forEach(place => { %>
+                <section class="summary-panel place-list-card">
+                    <div class="place-list-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <span class="diary-category">
+                        <%= place.category %>
+                    </span>
+                    <h2><%= place.name %></h2>
+                    <p>
+                        <i class="fa-solid fa-map-pin"></i>
+                        <%= place.address %>
+                    </p>
+                    <p><%= place.description %></p>
+                    <div class="place-precaution">
+                        <%= place.precautions %>
+                    </div>
+                    <div class="diary-meta">
+                        <span>공유자: <%= place.authorName %></span>
+                    </div>
+                    <a href="/places/<%= place._id %>" class="more-link">
+                        자세히 보기 →
+                    </a>
+                </section>
+            <% }); %>
+        </div>
+    <% } %>
+</main>
+
+<%- include('./include/_footer') %>

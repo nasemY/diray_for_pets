@@ -1,17 +1,14 @@
 <%- include('./include/_header') %>
 
 <main class="pet-main">
-
     <a href="/family" class="back-link">
         <i class="fa-solid fa-arrow-left"></i> 우리 가족 홈
     </a>
 
     <section class="pet-profile">
-
         <div class="profile-photo">
             <i class="fa-solid fa-paw"></i>
         </div>
-
         <div class="profile-info">
             <h1><%= pet.name %></h1>
             <p>
@@ -21,37 +18,27 @@
                 | 체중 <%= pet.weight %>kg
             </p>
         </div>
-
         <a href="/pets/<%= pet._id %>/edit" class="green-btn">
             <i class="fa-solid fa-pen"></i> 프로필 수정
         </a>
-
     </section>
 
     <div class="pet-dashboard">
-
     <!-- 캘린더 -->
     <section class="calendar-panel">
-
         <h2>
             <i class="fa-regular fa-calendar-days"></i>
             <%= pet.name %>의 캘린더
         </h2>
-
         <div class="calendar-controls">
-
             <a href="/pets/<%= pet._id %>?year=<%= prev.getFullYear() %>&month=<%= prev.getMonth() + 1 %>&day=1">
                 ❮
             </a>
-
             <h3><%= year %>년 <%= month %>월</h3>
-
             <a href="/pets/<%= pet._id %>?year=<%= next.getFullYear() %>&month=<%= next.getMonth() + 1 %>&day=1">
                 ❯
             </a>
-
             <a href="/pets/<%= pet._id %>">오늘</a>
-
         </div>
 
         <div class="calendar-week">
@@ -65,82 +52,68 @@
         </div>
 
         <div class="calendar-grid">
-
             <% days.forEach(date => { %>
-
                 <% if (date === 0) { %>
-
                     <div class="calendar-blank"></div>
-
                 <% } else { %>
-
                     <a href="/pets/<%= pet._id %>?year=<%= year %>&month=<%= month %>&day=<%= date %>"
-                       class="calendar-day <%= date === day ? 'selected' : '' %>">
+                       class="calendar-day <% if (date === day) { %>selected<% } %>">
 
                         <%= date %>
-
                     </a>
-
                 <% } %>
-
             <% }); %>
-
         </div>
-
     </section>
 
     <!-- 선택 날짜 일정 -->
     <section class="schedule-panel">
-
     <div class="section-header">
         <h2><%= month %>월 <%= day %>일 <%= weekday %>요일</h2>
-        <a href="/pets/<%= pet._id %>/care/add?date=<%= year %>-<%= String(month).padStart(2, '0') %>-<%= String(day).padStart(2, '0') %>" class="green-btn">
+        <a href="/pets/<%= pet._id %>/care/add?date=<%= selectedDate %>" class="green-btn">
             + 일정 추가
         </a>
     </div>
-
     <% if (selectedTasks.length === 0) { %>
-
         <p class="empty-schedule">
             등록된 일정이 없습니다.
         </p>
-
     <% } else { %>
-
-        <% selectedTasks.forEach(task => { %>
-
+        <% previewTasks.forEach(task => { %>
             <div class="task-card">
-
                 <div class="task-category">
                     <i class="fa-solid fa-paw"></i>
                     <%= task.category %>
                 </div>
-
                 <div class="task-item">
-
                     <input type="checkbox"
-                           <%= task.completed ? "checked" : "" %> disabled>
-
+                           class="care-check"
+                           <% if (task.completed) { %>checked<% } %>>
                     <strong><%= task.title %></strong>
-
                     <span class="task-member">
                         <%= task.member %>
                     </span>
-
                     <span><%= task.time %></span>
-
                 </div>
-
             </div>
-
         <% }); %>
-
-        <p class="task-progress">
+        <% if (selectedTasks.length > 3) { %>
+            <p class="preview-note">
+                외 <%= selectedTasks.length - 3 %>개의 일정
+            </p>
+        <% } %>
+        <p class="task-progress" id="careProgressText">
             완료 <%= completedCount %> / 전체 <%= selectedTasks.length %>
         </p>
-
+        <progress id="careProgress"
+                  class="care-progress-bar"
+                  value="<%= completedCount %>"
+                  max="<%= selectedTasks.length %>">
+        </progress>
     <% } %>
-
+    <a href="/pets/<%= pet._id %>/care" class="more-link">
+        돌봄 일정 더보기 →
+    </a>
 </section>
 
 </div>

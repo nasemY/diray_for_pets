@@ -36,7 +36,7 @@ body {
     gap: 18px;
 }
 
-.header-menu button {
+.header-menu a {
     background: none;
     border: none;
     font-size: 17px;
@@ -44,7 +44,7 @@ body {
     cursor: pointer;
 }
 
-.header-menu button:first-child {
+.header-menu a:first-child {
     border: 1px solid #DDDDDD;
     border-radius: 25px;
     padding: 8px 17px;
@@ -408,12 +408,12 @@ body {
 .pet-dashboard {
     display: grid;
     grid-template-columns: 1.2fr 1fr;
-    gap: 20px;
+    gap: 8px;
 }
 
 .calendar-panel h2,
 .schedule-panel h2 {
-    font-size: 21px;
+    font-size: 12px;
     margin: 0;
 }
 
@@ -424,12 +424,15 @@ body {
 .calendar-controls {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin: 20px 0;
+    gap: 4px;
+    margin: 8px 0;
+    flex-wrap: nowrap;
 }
 
 .calendar-controls h3 {
     margin: 0;
+    font-size: 12px;
+    white-space: nowrap;
 }
 
 .calendar-controls a {
@@ -437,7 +440,8 @@ body {
     color: #345D22;
     background-color: #E6ECDD;
     border-radius: 20px;
-    padding: 8px 12px;
+    font-size: 10px;
+    padding: 5px;
 }
 
 .calendar-week,
@@ -450,6 +454,7 @@ body {
     text-align: center;
     font-weight: bold;
     padding-bottom: 10px;
+    font-size: 10px;
 }
 
 .saturday {
@@ -462,9 +467,11 @@ body {
 
 .calendar-day,
 .calendar-blank {
-    min-height: 65px;
+    min-height: 27px;
     border: 1px solid #EEEEEE;
     background-color: #FFFDFB;
+    padding: 4px;
+    font-size: 10px;
 }
 
 .calendar-day {
@@ -472,8 +479,6 @@ body {
     text-decoration: none;
     text-align: left;
     color: #222;
-    padding: 10px;
-    font-size: 16px;
     cursor: pointer;
 }
 
@@ -491,6 +496,7 @@ body {
     color: #999;
     text-align: center;
     margin-top: 50px;
+    font-size: 10px;
 }
 
 
@@ -505,7 +511,8 @@ body {
 
 .task-category {
     background-color: #E6ECDD;
-    padding: 10px 15px;
+    padding: 5px;
+    font-size: 10px;
     font-weight: bold;
     color: #345D22;
 }
@@ -515,8 +522,8 @@ body {
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
-    padding: 12px;
-    font-size: 14px;
+    padding: 5px;
+    font-size: 10px;
 }
 
 .task-item input {
@@ -536,14 +543,19 @@ body {
 .task-progress {
     font-weight: bold;
     color: #5D853F;
+    font-size: 10px;
+}
+
+.preview-note {
+    font-size: 10px;
 }
 
 /* ==================== 반려동물 홈 하단 영역 ==================== */
 
 .pet-summary-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
     margin-top: 18px;
 }
 
@@ -553,6 +565,7 @@ body {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 12px;
+    margin-bottom: 15px;
 }
 
 .album-card {
@@ -560,7 +573,7 @@ body {
 }
 
 .album-photo {
-    height: 110px;
+    height: 44px;
     background-color: #E6ECDD;
     border-radius: 12px;
     display: flex;
@@ -570,8 +583,11 @@ body {
 }
 
 .album-card p {
-    font-size: 14px;
+    font-size: 9px;
     margin: 8px 0 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 /* 메모 */
@@ -597,6 +613,7 @@ body {
     border-radius: 12px;
     padding: 15px;
     text-align: center;
+    margin-bottom: 15px;
 }
 
 .weight-box p {
@@ -609,18 +626,6 @@ body {
 }
 
 /* ==================== 기록 상세 보기 ==================== */
-
-.diary-card {
-    display: block;
-    color: inherit;
-    text-decoration: none;
-    transition: 0.2s;
-}
-
-.diary-card:hover {
-    transform: translateY(-4px);
-    border-color: #5D853F;
-}
 
 .detail-meta {
     display: flex;
@@ -711,11 +716,20 @@ body {
 }
 
 .diary-card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    transition: 0.2s;
     background-color: #FFFDFB;
     border: 1px solid #DDDDDD;
     border-radius: 16px;
     overflow: hidden;
     box-shadow: 0 3px 8px #00000010;
+}
+
+.diary-card:hover {
+    transform: translateY(-4px);
+    border-color: #5D853F;
 }
 
 .diary-photo {
@@ -759,10 +773,6 @@ body {
     padding-top: 12px;
 }
 
-.album-grid {
-    margin-bottom: 15px;
-}
-
 /* ==================== 성장 기록 ==================== */
 
 .growth-table {
@@ -782,10 +792,6 @@ body {
     border-bottom: 1px solid #EEEEEE;
 }
 
-.weight-box {
-    margin-bottom: 15px;
-}
-
 /* ==================== 성장 그래프 ==================== */
 
 .growth-chart-grid {
@@ -793,52 +799,6 @@ body {
     grid-template-columns: 1fr 1fr;
     gap: 18px;
     margin-bottom: 18px;
-}
-
-.growth-bars {
-    display: flex;
-    gap: 15px;
-    overflow-x: auto;
-    padding: 15px 0;
-}
-
-.growth-bar-column {
-    flex: 1;
-    min-width: 75px;
-    text-align: center;
-}
-
-.growth-bar-column strong {
-    display: block;
-    color: #345D22;
-    font-size: 14px;
-    margin-bottom: 10px;
-}
-
-.growth-bar-track {
-    height: 160px;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    background-color: #F0F3E8;
-    border-radius: 8px;
-}
-
-.growth-bar {
-    width: 65%;
-    background-color: #83A65C;
-    border-radius: 6px 6px 0 0;
-}
-
-.height-bar {
-    background-color: #82ACCA;
-}
-
-.growth-date {
-    display: block;
-    font-size: 12px;
-    color: #777;
-    margin-top: 10px;
 }
 
 /* ==================== 로그인 및 회원가입 ==================== */
@@ -898,21 +858,725 @@ body {
     gap: 20px;
 }
 
+/* ==================== 돌봄 일정 전체 목록 ==================== */
+
+.care-table-wrap {
+    overflow-x: auto;
+}
+
+.care-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.care-table th {
+    background-color: #E6ECDD;
+    color: #345D22;
+    padding: 15px;
+}
+
+.care-table td {
+    padding: 15px;
+    border-bottom: 1px solid #EEEEEE;
+    font-size: 14px;
+}
+
+.care-status {
+    border-radius: 15px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.care-status.done {
+    background-color: #E6ECDD;
+    color: #345D22;
+}
+
+.care-status.pending {
+    background-color: #EEEEEE;
+    color: #666;
+}
+
+/* 돌봄 일정 관리 버튼 */
+
+.care-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.care-actions .green-btn,
+.care-actions .delete-btn {
+    padding: 7px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* 돌봄 일정 진행률 */
+.care-progress-bar {
+    width: 100%;
+    height: 8px;
+    accent-color: #5D853F;
+    margin-bottom: 8px;
+}
+/* 성장 기록 꺾은선 그래프 */
+
+.growth-chart-box {
+    position: relative;
+    width: 100%;
+    height: 250px;
+}
+
+.growth-chart-grid > .summary-panel {
+    min-width: 0;
+}
+
+/* ==================== 가족 통합 피드 ==================== */
+
+.feed-link {
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.feed-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.feed-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: #FFFDFB;
+    border: 1px solid #DDDDDD;
+    border-radius: 16px;
+    padding: 20px;
+    color: inherit;
+    text-decoration: none;
+    box-shadow: 0 3px 8px #00000010;
+}
+
+.feed-card:hover {
+    border-color: #5D853F;
+}
+
+.feed-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.feed-content h2 {
+    font-size: 20px;
+}
+
+.feed-content p {
+    color: #555;
+    font-size: 14px;
+}
+
+.feed-pet {
+    color: #5D853F;
+    font-size: 13px;
+    margin-left: 8px;
+}
+
+.feed-image {
+    width: 160px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+/* ==================== 통합 피드 필터 ==================== */
+
+.feed-filter {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.filter-btn {
+    padding: 9px 20px;
+    border: 1px solid #DDDDDD;
+    border-radius: 25px;
+    background-color: #FFFDFB;
+    color: #555;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.filter-btn:hover {
+    background-color: #E6ECDD;
+}
+
+.filter-btn.active {
+    background-color: #5D853F;
+    border-color: #5D853F;
+    color: white;
+    font-weight: bold;
+}
+
+/* ==================== 댓글 ==================== */
+
+.comment-panel {
+    margin-top: 20px;
+}
+
+.comment-item {
+    padding: 15px 0;
+    border-bottom: 1px solid #EEEEEE;
+    margin-bottom: 15px;
+}
+
+.comment-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #777;
+}
+
+.comment-meta strong {
+    color: #345D22;
+}
+
+.comment-text {
+    margin: 12px 0;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.comment-delete-btn {
+    background: none;
+    border: none;
+    color: #C54B4B;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* ==================== 발바닥 좋아요 ==================== */
+
+.paw-like-btn {
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background-color: #FFFDFB;
+    border: 1px solid #5D853F;
+    border-radius: 25px;
+    padding: 10px 16px;
+    color: #5D853F;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.paw-like-btn.liked {
+    background-color: #5D853F;
+    color: white;
+}
+
+/* ==================== 빈 목록 화면 ==================== */
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #888;
+}
+
+.empty-state i {
+    font-size: 40px;
+    color: #B4C1A3;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* ==================== 오류 화면 ==================== */
+
+.error-page {
+    max-width: 500px;
+    margin: 60px auto;
+    padding: 20px;
+}
+
+.error-card {
+    text-align: center;
+}
+
+.error-card i {
+    font-size: 50px;
+    color: #5D853F;
+}
+
+.error-card h1 {
+    font-size: 65px;
+    color: #5D853F;
+    margin: 15px 0;
+}
+
+.error-card .green-btn {
+    display: inline-block;
+    margin-top: 15px;
+}
+
+/* ==================== 반려동물 대시보드 세부 스타일 ==================== */
+
+.calendar-panel,
+.schedule-panel {
+    padding: 9px;
+    min-width: 0;
+    border-radius: 12px;
+}
+
+/* 돌봄 일정 */
+
+.schedule-panel .green-btn {
+    padding: 5px 8px;
+    font-size: 10px;
+}
+
+.schedule-panel .more-link {
+    font-size: 10px;
+}
+
+/* 하단 요약 카드 3열 */
+
+.pet-summary-grid .summary-panel {
+    padding: 8px;
+    text-align: left;
+    min-width: 0;
+}
+
+.pet-summary-grid h2 {
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+
+.pet-summary-grid .album-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+}
+
+.pet-summary-grid .memo-box {
+    display: block;
+    padding: 6px;
+    font-size: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pet-summary-grid .weight-box {
+    padding: 6px;
+    font-size: 10px;
+}
+
+.pet-summary-grid .weight-box strong {
+    font-size: 18px;
+}
+
+.pet-summary-grid .more-link {
+    font-size: 10px;
+}
+
+/* ==================== 반려동물 동반 장소 공유 ==================== */
+
+.place-search-panel {
+    margin-bottom: 20px;
+}
+
+.place-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.place-search input,
+.place-search select {
+    padding: 10px;
+    border: 1px solid #DDDDDD;
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+.place-search input {
+    flex: 1;
+    min-width: 150px;
+}
+
+.place-list-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.place-list-icon {
+    background-color: #E6ECDD;
+    color: #5D853F;
+    border-radius: 12px;
+    text-align: center;
+    padding: 25px;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.place-list-card h2 {
+    margin: 15px 0 10px;
+}
+
+.place-list-card p {
+    color: #555;
+    font-size: 14px;
+}
+
+.place-precaution {
+    background-color: #F0F3E8;
+    color: #345D22;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+/* 가족 구성원 관리 */
+
+.family-member-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.family-member-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.family-member-info i {
+    font-size: 30px;
+    color: #5D853F;
+}
+
+.member-role {
+    background: #e8eddf;
+    color: #5D853F;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.invite-panel {
+    margin-top: 20px;
+}
+
+.invite-code-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #eef2e8;
+    padding: 18px;
+    border-radius: 10px;
+    gap: 10px;
+}
+
+.invite-code-box strong {
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: #5D853F;
+}
+
+/* 반려동물 삭제 */
+
+.pet-delete-form {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #ddd;
+    text-align: center;
+}
+
+.pet-delete-form .delete-btn {
+    width: 100%;
+}
+
 /* ==================== 반응형 화면 ==================== */
 
 @media (max-width: 750px) {
 
+    /* 공통 헤더 */
+    .header {
+        padding: 12px 4%;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .header-menu {
+        gap: 8px;
+    }
+
+    .header-menu a {
+        font-size: 14px;
+    }
+
+    /* 메인 화면 */
+    .family-main,
+    .pet-main {
+        padding: 20px 4%;
+    }
+
+    .intro h1 {
+        font-size: 25px;
+    }
+
+    /* 카드 배치 */
     .pet-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
     }
 
     .summary-grid,
-    .pet-dashboard,
-    .pet-summary-grid,
     .diary-grid,
     .growth-chart-grid,
     .group-grid {
         grid-template-columns: 1fr;
+    }
+
+    /* 영역 여백 */
+    .pet-section,
+    .summary-panel,
+    .calendar-panel,
+    .schedule-panel,
+    .form-panel {
+        padding: 16px;
+        min-width: 0;
+    }
+
+    /* 반려동물 프로필 */
+    .pet-profile {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .profile-photo {
+        width: 65px;
+        height: 65px;
+    }
+
+    /* 제목과 버튼 */
+    .section-header,
+    .diary-heading {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    /* 캘린더 */
+    .calendar-day,
+    .calendar-blank {
+        min-height: 45px;
+        padding: 5px;
+    }
+
+    .calendar-controls {
+        flex-wrap: wrap;
+    }
+
+    /* 통합 피드 */
+    .feed-card {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .feed-image {
+        width: 100%;
+        height: 180px;
+    }
+
+    /* 상세 화면 */
+    .detail-actions,
+    .detail-meta,
+    .diary-meta {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    /* 성장 기록 표 */
+    .growth-table {
+        min-width: 480px;
+    }
+
+    /* 등록 및 수정 화면 */
+    .form-page {
+        padding: 20px 15px;
+    }
+
+    .place-list-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==================== 모바일 전용 화면 ==================== */
+
+@media (max-width: 480px) {
+
+    .header {
+        padding: 10px 4%;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .logo,
+    .header-menu a{
+        text-decoration: none;
+        padding: 2px 6px;
+        display: inline-block;
+    }
+    .green-btn {
+        white-space: nowrap;
+    }
+
+    .diary-heading,
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .diary-heading h1 {
+        font-size: 23px;
+        word-break: keep-all;
+    }
+
+    /* 반려동물 프로필 */
+    .pet-main {
+        padding: 12px 4%;
+    }
+
+    .pet-profile {
+        gap: 10px;
+        margin: 12px 0;
+    }
+
+    .profile-photo {
+        width: 48px;
+        height: 48px;
+        font-size: 24px;
+    }
+
+    .profile-info h1 {
+        font-size: 21px;
+    }
+
+    .profile-info p {
+        font-size: 12px;
+    }
+
+    .pet-profile .green-btn {
+        font-size: 12px;
+        padding: 7px 12px;
+    }
+
+    /* 캘린더 압축 */
+    .pet-dashboard {
+        gap: 12px;
+    }
+
+    .calendar-panel,
+    .schedule-panel {
+        padding: 12px;
+    }
+
+    .calendar-panel h2,
+    .schedule-panel h2 {
+        font-size: 17px;
+    }
+
+    .calendar-controls {
+        margin: 10px 0;
+        gap: 8px;
+    }
+
+    .calendar-week {
+        font-size: 12px;
+        padding-bottom: 6px;
+    }
+
+    .calendar-day,
+    .calendar-blank {
+        min-height: 32px;
+        padding: 5px;
+        font-size: 12px;
+    }
+
+    /* 돌봄 일정 압축 */
+    .schedule-panel .section-header {
+        flex-direction: row;
+        align-items: center;
+        margin-bottom: 10px;
+        padding-bottom: 8px;
+    }
+
+    .task-category {
+        padding: 5px 10px;
+        font-size: 12px;
+    }
+
+    .task-item {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .task-card {
+        margin-bottom: 7px;
+    }
+
+    .empty-schedule {
+        margin-top: 15px;
+    }
+
+    /* 하단 요약 카드 */
+    .pet-summary-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .pet-summary-grid .summary-panel {
+        padding: 10px;
+        text-align: center;
+    }
+
+    .pet-summary-grid h2 {
+        font-size: 13px;
+    }
+
+    .pet-summary-grid .album-grid,
+    .pet-summary-grid .memo-box,
+    .pet-summary-grid .weight-box {
+        padding: 5px;
+    }
+
+    .pet-summary-grid .weight-box strong {
+        font-size: 18px;
+    }
+
+    .pet-summary-grid .more-link {
+        font-size: 11px;
     }
 }
 

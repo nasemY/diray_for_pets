@@ -1,0 +1,87 @@
+<%- include('./include/_header') %>
+
+<main class="pet-main">
+    <a href="/pets/<%= pet._id %>" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i> 반려동물 홈
+    </a>
+    <div class="diary-heading">
+        <div>
+            <h1><%= pet.name %>의 돌봄 일정</h1>
+            <p>가족과 함께 돌봄 일정을 관리해 보세요.</p>
+        </div>
+        <a href="/pets/<%= pet._id %>/care/add" class="green-btn">
+            + 일정 추가
+        </a>
+    </div>
+    <section class="summary-panel">
+        <h2>
+            <i class="fa-solid fa-list-check"></i> 돌봄 일정 내역
+        </h2>
+        <% if (tasks.length === 0) { %>
+            <%- include('./include/_empty', { message: "등록된 돌봄 일정이 없습니다." }) %>
+        <% } else { %>
+            <div class="care-table-wrap">
+                <table class="care-table">
+
+                    <thead>
+                        <tr>
+                            <th>날짜</th>
+                            <th>분류</th>
+                            <th>일정</th>
+                            <th>보호자</th>
+                            <th>시간</th>
+                            <th>상태</th>
+                            <th>관리</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <% tasks.forEach(task => { %>
+
+                            <tr>
+                                <td>
+                                    <%= task.year %>.<%= task.month %>.<%= task.day %>
+                                </td>
+
+                                <td><%= task.category %></td>
+                                <td><%= task.title %></td>
+                                <td><%= task.member %></td>
+                                <td><%= task.time %></td>
+
+                                <td>
+                                    <span class="care-status <% if (task.completed) { %>done<% } else { %>pending<% } %>">
+
+                                        <% if (task.completed) { %>
+                                            완료
+                                        <% } else { %>
+                                            예정
+                                        <% } %>
+
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <div class="care-actions">
+                                        <a href="/pets/<%= pet._id %>/care/<%= task._id %>/edit"
+                                           class="green-btn">
+                                            수정
+                                        </a>
+                                        <form action="/pets/<%= pet._id %>/care/<%= task._id %>?_method=DELETE"
+                                              method="POST">
+                                            <button type="submit" class="delete-btn">
+                                                삭제
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        <% } %>
+    </section>
+</main>
+
+<%- include('./include/_footer') %>
