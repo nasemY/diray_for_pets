@@ -17,7 +17,6 @@ dbConnect();
 app.use(express.static(path.join(__dirname, "public")));
 
 // 미들웨어 등록
-// 미들웨어 등록
 app.use(methodOverride("_method"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -38,11 +37,9 @@ app.use((req, res) => {
 // 서버 오류 처리
 app.use((err, req, res, next) => {
     console.error(err);
-
     if (res.headersSent) {
         return next(err);
     }
-
     res.status(500).render("error", {
         statusCode: 500,
         message: "서버 오류가 발생했습니다."

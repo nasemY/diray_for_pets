@@ -22,9 +22,7 @@
                     <i class="fa-solid fa-weight-scale"></i> 체중 변화
                 </h2>
                 <div class="growth-chart-box">
-                    <canvas id="weightChart"
-                        data-labels="<%= chartDates %>"
-                        data-values="<%= weightValues %>">
+                    <canvas id="weightChart" data-labels="<%= chartDates %>" data-values="<%= weightValues %>">
                     </canvas>
                 </div>
             </section>
@@ -35,9 +33,7 @@
                     <i class="fa-solid fa-ruler-vertical"></i> 키 변화
                 </h2>
                 <div class="growth-chart-box">
-                    <canvas id="heightChart"
-                        data-labels="<%= chartDates %>"
-                        data-values="<%= heightValues %>">
+                    <canvas id="heightChart" data-labels="<%= chartDates %>" data-values="<%= heightValues %>">
                     </canvas>
                 </div>
             </section>
@@ -52,41 +48,39 @@
         <% if (records.length === 0) { %>
             <%- include('./include/_empty', { message: "등록된 성장 기록이 없습니다." }) %>
         <% } else { %>
-            <div class="care-table-wrap">
-    <table class="growth-table">
-        <thead>
-            <tr>
-                <th>측정 날짜</th>
-                <th>체중</th>
-                <th>키</th>
-                <th>관리</th>
-            </tr>
-        </thead>
-        <tbody>
-            <% records.forEach(record => { %>
-                <tr>
-                    <td><%= record.date %></td>
-                    <td><%= record.weight %>kg</td>
-                    <td><%= record.height %>cm</td>
-                    <td>
-                        <div class="care-actions">
-                            <a href="/pets/<%= pet._id %>/growth/<%= record._id %>/edit"
-                               class="green-btn">
-                                수정
-                            </a>
-                            <form action="/pets/<%= pet._id %>/growth/<%= record._id %>?_method=DELETE"
-                                  method="POST">
-                                <button type="submit" class="delete-btn">
-                                    삭제
-                                </button>
-                            </form>
-                        </div>
-                    </td>
-                </tr>
-            <% }); %>
-        </tbody>
-    </table>
-</div>
+            <div class="care-table-wrap">   
+                <table class="growth-table">
+                    <thead>
+                        <tr>
+                            <th>측정 날짜</th>
+                            <th>체중</th>
+                            <th>키</th>
+                            <th>관리</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% records.forEach(record => { %>
+                            <tr>
+                                <td><%= record.date %></td>
+                                <td><%= record.weight %>kg</td>
+                                <td><%= record.height %>cm</td>
+                                <td>
+                                    <div class="care-actions">
+                                        <a href="/pets/<%= pet._id %>/growth/<%= record._id %>/edit" class="green-btn">
+                                            수정
+                                        </a>
+                                        <form action="/pets/<%= pet._id %>/growth/<%= record._id %>?_method=DELETE" method="POST">
+                                            <button type="submit" class="delete-btn">
+                                                삭제
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
         <% } %>
     </section>
 </main>

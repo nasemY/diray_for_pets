@@ -16,6 +16,7 @@
             </span>
             <span><%= place.region %></span>
         </div>
+
         <h3>주소</h3>
         <p><%= place.address %></p>
         <h3>장소 소개 및 방문 후기</h3>
@@ -24,6 +25,7 @@
         <div class="place-precaution">
             <%= place.precautions %>
         </div>
+        
         <div class="detail-actions">
             <a href="/places/<%= place._id %>/edit" class="green-btn">
                 <i class="fa-solid fa-pen"></i> 장소 수정

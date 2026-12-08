@@ -10,24 +10,22 @@
             <p>반려동물의 일상, 여행, 돌봄 기록을 함께 확인하세요.</p>
         </div>
     </div>
+
     <div class="feed-filter">
-        <a href="/feed"
-        class="filter-btn <% if (selectedCategory === '전체') { %>active<% } %>">
+        <a href="/feed" class="filter-btn <% if (selectedCategory === '전체') { %>active<% } %>">
             전체
         </a>
-        <a href="/feed?category=일상"
-        class="filter-btn <%= selectedCategory === '일상' ? 'active' : '' %>">
+        <a href="/feed?category=일상" class="filter-btn <%= selectedCategory === '일상' ? 'active' : '' %>">
             일상
         </a>
-        <a href="/feed?category=여행"
-        class="filter-btn <%= selectedCategory === '여행' ? 'active' : '' %>">
+        <a href="/feed?category=여행" class="filter-btn <%= selectedCategory === '여행' ? 'active' : '' %>">
             여행
         </a>
-        <a href="/feed?category=돌봄"
-        class="filter-btn <%= selectedCategory === '돌봄' ? 'active' : '' %>">
+        <a href="/feed?category=돌봄" class="filter-btn <%= selectedCategory === '돌봄' ? 'active' : '' %>">
             돌봄
         </a>
     </div>
+
     <div class="feed-list">
         <% if (feed.length === 0) { %>
             <section class="summary-panel">
@@ -52,9 +50,7 @@
                         </div>
                     </div>
                     <% if (record.image) { %>
-                        <img src="<%= record.image %>"
-                             class="feed-image"
-                             alt="<%= record.title %>">
+                        <img src="<%= record.image %>" class="feed-image" alt="<%= record.title %>">
                     <% } %>
                 </a>
             <% }); %>

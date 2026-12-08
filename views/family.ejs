@@ -1,7 +1,6 @@
 <%- include('./include/_header') %>
 
 <main class="family-main">
-
     <section class="intro">
         <h1>우리 가족의 소중한 일상</h1>
         <p>반려동물을 선택하고 가족의 소식을 함께 확인하세요.</p>
@@ -12,49 +11,40 @@
 
     <!-- 반려동물 가족증 -->
     <section class="pet-section">
-    <div class="section-header">
-        <h2>우리 집 반려동물</h2>
-        <a href="/pets/add" class="green-btn">
-            + 반려동물 등록
-        </a>
-    </div>
-
-    <div class="pet-grid">
-
-        <% pets.forEach(pet => { %>
-
-            <a href="/pets/<%= pet._id %>" class="pet-card">
-
-                <div class="card-label">
-                    반려동물 가족증
-                </div>
-
-                <div class="pet-photo">
-                    <i class="fa-solid fa-paw"></i>
-                </div>
-
-                <h2><%= pet.name %></h2>
-
-                <p>
-                    <%= pet.breed %> ·
-                    <%= pet.gender %> ·
-                    <%= pet.age %>살
-                </p>
-
+        <div class="section-header">
+            <h2>우리 집 반려동물</h2>
+            <a href="/pets/add" class="green-btn">
+                + 반려동물 등록
             </a>
+        </div>
 
-        <% }); %>
+        <div class="pet-grid">
+            <% pets.forEach(pet => { %>
+                <a href="/pets/<%= pet._id %>" class="pet-card">
+                    <div class="card-label">
+                        반려동물 가족증
+                    </div>
 
-        <a href="/pets/add" class="add-pet-card">
-            <i class="fa-solid fa-plus"></i>
-            <p>반려동물 등록</p>
-        </a>
+                    <div class="pet-photo">
+                        <i class="fa-solid fa-paw"></i>
+                    </div>
+                    <h2><%= pet.name %></h2>
+                    <p>
+                        <%= pet.breed %> ·
+                        <%= pet.gender %> ·
+                        <%= pet.age %>살
+                    </p>
+                </a>
+            <% }); %>
 
-    </div>
+            <a href="/pets/add" class="add-pet-card">
+                <i class="fa-solid fa-plus"></i>
+                <p>반려동물 등록</p>
+            </a>
+        </div>
     </section>
 
     <div class="summary-grid">
-
         <!-- 가족 공지 및 소통 -->
         <section class="summary-panel">
             <h2>
@@ -127,9 +117,7 @@
                 기념일 관리 →
             </a>
         </section>
-
     </div>
-
 </main>
 
 <%- include('./include/_footer') %>

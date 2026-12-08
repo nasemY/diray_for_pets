@@ -1,19 +1,14 @@
 <%- include('./include/_header') %>
 
 <main class="form-page">
-
     <a href="/family" class="back-link">
         <i class="fa-solid fa-arrow-left"></i> 우리 가족 홈
     </a>
 
     <section class="form-panel">
-
         <h2>반려동물 등록</h2>
         <p>우리 가족의 새로운 반려동물을 등록해 주세요.</p>
-
-        <form action="/pets/add" method="POST"
-              enctype="multipart/form-data">
-
+        <form action="/pets/add" method="POST" enctype="multipart/form-data">
             <div class="form-group">
                 <label>프로필 사진</label>
                 <input type="file" name="photo" accept="image/*">
@@ -64,11 +59,8 @@
             <button type="submit" class="green-btn modal-submit">
                 등록하기
             </button>
-
         </form>
-
     </section>
-
 </main>
 
 <%- include('./include/_footer') %>

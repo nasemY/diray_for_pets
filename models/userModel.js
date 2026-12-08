@@ -12,7 +12,7 @@ const userSchema = new mongoose.Schema({
   },
   name: {
     type: String,
-    required: true, // 가족 홈에 표시될 보호자 이름 (예: 민지, 지민)
+    required: true,
   },
 });
 

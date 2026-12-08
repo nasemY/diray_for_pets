@@ -7,10 +7,7 @@
     <section class="form-panel">
         <h2>반려동물 프로필 수정</h2>
         <p><%= pet.name %>의 정보를 수정합니다.</p>
-
-        <form action="/pets/<%= pet._id %>?_method=PUT"
-              method="POST" enctype="multipart/form-data">
-
+        <form action="/pets/<%= pet._id %>?_method=PUT" method="POST" enctype="multipart/form-data">
             <div class="form-group">
                 <label>프로필 사진</label>
                 <input type="file" name="photo" accept="image/*">
@@ -18,25 +15,21 @@
 
             <div class="form-group">
                 <label>이름</label>
-                <input type="text" name="name"
-                       value="<%= pet.name %>" required>
+                <input type="text" name="name" value="<%= pet.name %>" required>
             </div>
 
             <div class="form-group">
                 <label>동물 종류</label>
                 <select name="species">
-                    <option value="강아지"
-                        <% if (pet.species === "강아지") { %>selected<% } %>>
+                    <option value="강아지" <% if (pet.species === "강아지") { %>selected<% } %>>
                         강아지
                     </option>
 
-                    <option value="고양이"
-                        <% if (pet.species === "고양이") { %>selected<% } %>>
+                    <option value="고양이" <% if (pet.species === "고양이") { %>selected<% } %>>
                         고양이
                     </option>
 
-                    <option value="기타"
-                        <% if (pet.species === "기타") { %>selected<% } %>>
+                    <option value="기타" <% if (pet.species === "기타") { %>selected<% } %>>
                         기타
                     </option>
                 </select>
@@ -44,20 +37,17 @@
 
             <div class="form-group">
                 <label>품종</label>
-                <input type="text" name="breed"
-                       value="<%= pet.breed %>">
+                <input type="text" name="breed" value="<%= pet.breed %>">
             </div>
 
             <div class="form-group">
                 <label>성별</label>
                 <select name="gender">
-                    <option value="여아"
-                        <% if (pet.gender === "여아") { %>selected<% } %>>
+                    <option value="여아" <% if (pet.gender === "여아") { %>selected<% } %>>
                         여아
                     </option>
 
-                    <option value="남아"
-                        <% if (pet.gender === "남아") { %>selected<% } %>>
+                    <option value="남아" <% if (pet.gender === "남아") { %>selected<% } %>>
                         남아
                     </option>
                 </select>
@@ -65,15 +55,12 @@
 
             <div class="form-group">
                 <label>생일</label>
-                <input type="date" name="birthday"
-                       value="<%= pet.birthday || '' %>">
+                <input type="date" name="birthday" value="<%= pet.birthday || '' %>">
             </div>
 
             <div class="form-group">
                 <label>체중(kg)</label>
-                <input type="number" name="weight"
-                       step="0.1" min="0"
-                       value="<%= pet.weight %>">
+                <input type="number" name="weight" step="0.1" min="0" value="<%= pet.weight %>">
             </div>
 
             <div class="form-group">
@@ -84,22 +71,14 @@
             <button type="submit" class="green-btn modal-submit">
                 수정하기
             </button>
-
         </form>
 
-        <form action="/pets/<%= pet._id %>?_method=DELETE"
-            method="POST"
-            class="pet-delete-form"
-            onsubmit="return confirm('정말 반려동물을 삭제하시겠습니까?');">
-
+        <form action="/pets/<%= pet._id %>?_method=DELETE" method="POST" class="pet-delete-form" onsubmit="return confirm('정말 반려동물을 삭제하시겠습니까?');">
             <button type="submit" class="delete-btn">
                 <i class="fa-solid fa-trash"></i> 반려동물 삭제
             </button>
-
         </form>
-
     </section>
-
 </main>
 
 <%- include('./include/_footer') %>

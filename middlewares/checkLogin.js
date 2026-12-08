@@ -15,7 +15,7 @@ const checkLogin = async (req, res, next) => {
     req.username = decoded.username;
     next();
   } catch (error) {
-    return res.status(401).json({ message: " 로그인이필요합니다." });
+    return res.status(401).json({ message: " 로그인이 필요합니다." });
   }
 };
 

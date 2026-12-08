@@ -6,7 +6,6 @@ const careProgressText = document.querySelector("#careProgressText");
 if (careProgress && careProgressText) {
     const total = Number(careProgress.max);
     let completedCount = Number(careProgress.value);
-
     careChecks.forEach(check => {
         check.addEventListener("change", () => {
             if (check.checked) {
@@ -15,13 +14,12 @@ if (careProgress && careProgressText) {
                 completedCount--;
             }
             careProgress.value = completedCount;
-            careProgressText.textContent =
-                `완료 ${completedCount} / 전체 ${total}`;
+            careProgressText.textContent = `완료 ${completedCount} / 전체 ${total}`;
         });
     });
 }
 
-// 성장 기록 그래프 (Chart.js)
+// 성장 기록 그래프
 const weightChart = document.querySelector("#weightChart");
 const heightChart = document.querySelector("#heightChart");
 

@@ -24,180 +24,146 @@
     </section>
 
     <div class="pet-dashboard">
-    <!-- 캘린더 -->
-    <section class="calendar-panel">
-        <h2>
-            <i class="fa-regular fa-calendar-days"></i>
-            <%= pet.name %>의 캘린더
-        </h2>
-        <div class="calendar-controls">
-            <a href="/pets/<%= pet._id %>?year=<%= prev.getFullYear() %>&month=<%= prev.getMonth() + 1 %>&day=1">
-                ❮
-            </a>
-            <h3><%= year %>년 <%= month %>월</h3>
-            <a href="/pets/<%= pet._id %>?year=<%= next.getFullYear() %>&month=<%= next.getMonth() + 1 %>&day=1">
-                ❯
-            </a>
-            <a href="/pets/<%= pet._id %>">오늘</a>
-        </div>
-
-        <div class="calendar-week">
-            <span>월</span>
-            <span>화</span>
-            <span>수</span>
-            <span>목</span>
-            <span>금</span>
-            <span class="saturday">토</span>
-            <span class="sunday">일</span>
-        </div>
-
-        <div class="calendar-grid">
-            <% days.forEach(date => { %>
-                <% if (date === 0) { %>
-                    <div class="calendar-blank"></div>
-                <% } else { %>
-                    <a href="/pets/<%= pet._id %>?year=<%= year %>&month=<%= month %>&day=<%= date %>"
-                       class="calendar-day <% if (date === day) { %>selected<% } %>">
-
-                        <%= date %>
-                    </a>
-                <% } %>
-            <% }); %>
-        </div>
-    </section>
-
-    <!-- 선택 날짜 일정 -->
-    <section class="schedule-panel">
-    <div class="section-header">
-        <h2><%= month %>월 <%= day %>일 <%= weekday %>요일</h2>
-        <a href="/pets/<%= pet._id %>/care/add?date=<%= selectedDate %>" class="green-btn">
-            + 일정 추가
-        </a>
-    </div>
-    <% if (selectedTasks.length === 0) { %>
-        <p class="empty-schedule">
-            등록된 일정이 없습니다.
-        </p>
-    <% } else { %>
-        <% previewTasks.forEach(task => { %>
-            <div class="task-card">
-                <div class="task-category">
-                    <i class="fa-solid fa-paw"></i>
-                    <%= task.category %>
-                </div>
-                <div class="task-item">
-                    <input type="checkbox"
-                           class="care-check"
-                           <% if (task.completed) { %>checked<% } %>>
-                    <strong><%= task.title %></strong>
-                    <span class="task-member">
-                        <%= task.member %>
-                    </span>
-                    <span><%= task.time %></span>
-                </div>
+        <!-- 캘린더 -->
+        <section class="calendar-panel">
+            <h2>
+                <i class="fa-regular fa-calendar-days"></i>
+                <%= pet.name %>의 캘린더
+            </h2>
+            <div class="calendar-controls">
+                <a href="/pets/<%= pet._id %>?year=<%= prev.getFullYear() %>&month=<%= prev.getMonth() + 1 %>&day=1">
+                </a>
+                <h3><%= year %>년 <%= month %>월</h3>
+                <a href="/pets/<%= pet._id %>?year=<%= next.getFullYear() %>&month=<%= next.getMonth() + 1 %>&day=1">
+                </a>
+                <a href="/pets/<%= pet._id %>">오늘</a>
             </div>
-        <% }); %>
-        <% if (selectedTasks.length > 3) { %>
-            <p class="preview-note">
-                외 <%= selectedTasks.length - 3 %>개의 일정
-            </p>
-        <% } %>
-        <p class="task-progress" id="careProgressText">
-            완료 <%= completedCount %> / 전체 <%= selectedTasks.length %>
-        </p>
-        <progress id="careProgress"
-                  class="care-progress-bar"
-                  value="<%= completedCount %>"
-                  max="<%= selectedTasks.length %>">
-        </progress>
-    <% } %>
-    <a href="/pets/<%= pet._id %>/care" class="more-link">
-        돌봄 일정 더보기 →
-    </a>
-</section>
 
-</div>
+            <div class="calendar-week">
+                <span>월</span>
+                <span>화</span>
+                <span>수</span>
+                <span>목</span>
+                <span>금</span>
+                <span class="saturday">토</span>
+                <span class="sunday">일</span>
+            </div>
 
-<div class="pet-summary-grid">
-
-    <!-- 사진 앨범 -->
-    <section class="summary-panel">
-
-        <h2>
-            <i class="fa-regular fa-image"></i> 사진 앨범
-        </h2>
-
-        <% if (recentDiaries.length === 0) { %>
-            <p>등록된 기록이 없습니다.</p>
-        <% } else { %>
-
-            <div class="album-grid">
-
-                <% recentDiaries.forEach(diary => { %>
-
-                    <div class="album-card">
-
-                        <div class="album-photo">
-                            <% if (diary.images && diary.images.length > 0) { %>
-                                <img src="<%= diary.images[0] %>" alt="<%= diary.title %>">
-                            <% } else { %>
-                                <i class="fa-regular fa-image"></i>
-                            <% } %>
-                        </div>
-
-                        <p><%= diary.title %></p>
-
-                    </div>
-
+            <div class="calendar-grid">
+                <% days.forEach(date => { %>
+                    <% if (date === 0) { %>
+                        <div class="calendar-blank"></div>
+                    <% } else { %>
+                        <a href="/pets/<%= pet._id %>?year=<%= year %>&month=<%= month %>&day=<%= date %>" class="calendar-day <% if (date === day) { %>selected<% } %>">
+                            <%= date %>
+                        </a>
+                    <% } %>
                 <% }); %>
-
             </div>
+        </section>
 
-        <% } %>
+        <!-- 선택 날짜 일정 -->
+        <section class="schedule-panel">
+            <div class="section-header">
+                <h2><%= month %>월 <%= day %>일 <%= weekday %>요일</h2>
+                <a href="/pets/<%= pet._id %>/care/add?date=<%= selectedDate %>" class="green-btn">
+                    + 일정 추가
+                </a>
+            </div>
+            <% if (selectedTasks.length === 0) { %>
+                <p class="empty-schedule">
+                    등록된 일정이 없습니다.
+                </p>
+            <% } else { %>
+                <% previewTasks.forEach(task => { %>
+                    <div class="task-card">
+                        <div class="task-category">
+                            <i class="fa-solid fa-paw"></i>
+                            <%= task.category %>
+                        </div>
+                        <div class="task-item">
+                            <input type="checkbox" class="care-check" <% if (task.completed) { %>checked<% } %>>
+                            <strong><%= task.title %></strong>
+                            <span class="task-member">
+                                <%= task.member %>
+                            </span>
+                            <span><%= task.time %></span>
+                        </div>
+                    </div>
+                <% }); %>
+                <% if (selectedTasks.length > 3) { %>
+                    <p class="preview-note">
+                        외 <%= selectedTasks.length - 3 %>개의 일정
+                    </p>
+                <% } %>
+                <p class="task-progress" id="careProgressText">
+                    완료 <%= completedCount %> / 전체 <%= selectedTasks.length %>
+                </p>
+                <progress id="careProgress" class="care-progress-bar" value="<%= completedCount %>" max="<%= selectedTasks.length %>">
+                </progress>
+            <% } %>
+            <a href="/pets/<%= pet._id %>/care" class="more-link">
+                돌봄 일정 더보기 →
+            </a>
+        </section>
+    </div>
 
-        <a href="/pets/<%= pet._id %>/diaries" class="more-link">
-            더보기 →
-        </a>
+    <div class="pet-summary-grid">
+        <!-- 사진 앨범 -->
+        <section class="summary-panel">
+            <h2>
+                <i class="fa-regular fa-image"></i> 사진 앨범
+            </h2>
+            <% if (recentDiaries.length === 0) { %>
+                <p>등록된 기록이 없습니다.</p>
+            <% } else { %>
+                <div class="album-grid">
+                    <% recentDiaries.forEach(diary => { %>
+                        <div class="album-card">
+                            <div class="album-photo">
+                                <% if (diary.images && diary.images.length > 0) { %>
+                                    <img src="<%= diary.images[0] %>" alt="<%= diary.title %>">
+                                <% } else { %>
+                                    <i class="fa-regular fa-image"></i>
+                                <% } %>
+                            </div>
+                            <p><%= diary.title %></p>
+                        </div>
+                    <% }); %>
+                </div>
+            <% } %>
+            <a href="/pets/<%= pet._id %>/diaries" class="more-link">
+                더보기 →
+            </a>
+        </section>
 
-    </section>
+        <!-- 메모 -->
+        <section class="summary-panel">
+            <h2>
+                <i class="fa-regular fa-note-sticky"></i> 메모
+            </h2>
+            <div class="memo-box">
+                <%= pet.note || "등록된 메모가 없습니다." %>
+            </div>
+            <a href="/pets/<%= pet._id %>/memo/edit" class="more-link">
+                메모 수정 →
+            </a>
+        </section>
 
-    <!-- 메모 -->
-    <section class="summary-panel">
-
-        <h2>
-            <i class="fa-regular fa-note-sticky"></i> 메모
-        </h2>
-
-        <div class="memo-box">
-            <%= pet.note || "등록된 메모가 없습니다." %>
-        </div>
-
-        <a href="/pets/<%= pet._id %>/memo/edit" class="more-link">
-            메모 수정 →
-        </a>
-
-    </section>
-
-    <!-- 성장 기록 -->
-    <section class="summary-panel">
-
-        <h2>
-            <i class="fa-solid fa-chart-simple"></i> 성장 기록
-        </h2>
-
-        <div class="weight-box">
-            <p>최근 체중</p>
-            <strong><%= pet.weight %>kg</strong>
-        </div>
-
-        <a href="/pets/<%= pet._id %>/growth" class="more-link">
-            더보기 →
-        </a>
-
-    </section>
-
-</div>
-
+        <!-- 성장 기록 -->
+        <section class="summary-panel">
+            <h2>
+                <i class="fa-solid fa-chart-simple"></i> 성장 기록
+            </h2>
+            <div class="weight-box">
+                <p>최근 체중</p>
+                <strong><%= pet.weight %>kg</strong>
+            </div>
+            <a href="/pets/<%= pet._id %>/growth" class="more-link">
+                더보기 →
+            </a>
+        </section>
+    </div>
 </main>
 
 <%- include('./include/_footer') %>

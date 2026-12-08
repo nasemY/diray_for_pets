@@ -4,6 +4,7 @@
     <a href="/family" class="back-link">
         ← 우리 가족 홈
     </a>
+
     <div class="diary-heading">
         <div>
             <h1>우리 가족 기념일</h1>
@@ -13,12 +14,11 @@
             + 기념일 등록
         </a>
     </div>
+
     <div class="feed-list">
         <% if (anniversaries.length === 0) { %>
             <section class="summary-panel">
-                <%- include('./include/_empty', {
-                    message: "등록된 기념일이 없습니다."
-                }) %>
+                <%- include('./include/_empty', {message: "등록된 기념일이 없습니다."}) %>
             </section>
         <% } else { %>
             <% anniversaries.forEach(item => { %>
@@ -30,14 +30,12 @@
                         </h2>
                         <p><%= item.date %></p>
                     </div>
+
                     <div class="care-actions">
-                        <a href="/anniversaries/<%= item._id %>/edit"
-                           class="green-btn">
+                        <a href="/anniversaries/<%= item._id %>/edit" class="green-btn">
                             수정
                         </a>
-                        <form action="/anniversaries/<%= item._id %>?_method=DELETE"
-                              method="POST"
-                              onsubmit="return confirm('기념일을 삭제하시겠습니까?');">
+                        <form action="/anniversaries/<%= item._id %>?_method=DELETE" method="POST" onsubmit="return confirm('기념일을 삭제하시겠습니까?');">
                             <button type="submit" class="delete-btn">
                                 삭제
                             </button>

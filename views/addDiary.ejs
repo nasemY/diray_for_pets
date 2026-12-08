@@ -1,19 +1,14 @@
 <%- include('./include/_header') %>
 
 <main class="form-page">
-
     <a href="/pets/<%= pet._id %>/diaries" class="back-link">
         <i class="fa-solid fa-arrow-left"></i> 기록 목록
     </a>
 
     <section class="form-panel">
-
         <h2>일상 · 여행 기록 작성</h2>
         <p><%= pet.name %>와 함께한 소중한 추억을 기록해 주세요.</p>
-
-        <form action="/pets/<%= pet._id %>/diaries/add"
-              method="POST" enctype="multipart/form-data">
-
+        <form action="/pets/<%= pet._id %>/diaries/add" method="POST" enctype="multipart/form-data">
             <div class="form-group">
                 <label>기록 분류</label>
                 <select name="category">
@@ -29,30 +24,24 @@
 
             <div class="form-group">
                 <label>제목</label>
-                <input type="text" name="title"
-                       placeholder="기록의 제목을 입력해 주세요." required>
+                <input type="text" name="title" placeholder="기록의 제목을 입력해 주세요." required>
             </div>
 
             <div class="form-group">
                 <label>내용</label>
-                <textarea name="content" rows="8"
-                          placeholder="오늘의 이야기를 작성해 주세요." required></textarea>
+                <textarea name="content" rows="8" placeholder="오늘의 이야기를 작성해 주세요." required></textarea>
             </div>
 
             <div class="form-group">
                 <label>사진 첨부</label>
-                <input type="file" name="images"
-                       accept="image/*" multiple>
+                <input type="file" name="images" accept="image/*" multiple>
             </div>
 
             <button type="submit" class="green-btn modal-submit">
                 기록 저장하기
             </button>
-
         </form>
-
     </section>
-
 </main>
 
 <%- include('./include/_footer') %>

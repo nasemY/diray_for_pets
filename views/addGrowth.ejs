@@ -1,18 +1,14 @@
 <%- include('./include/_header') %>
 
 <main class="form-page">
-
     <a href="/pets/<%= pet._id %>/growth" class="back-link">
         <i class="fa-solid fa-arrow-left"></i> 성장 기록 목록
     </a>
 
     <section class="form-panel">
-
         <h2>성장 기록 추가</h2>
         <p><%= pet.name %>의 성장 정보를 기록해 주세요.</p>
-
         <form action="/pets/<%= pet._id %>/growth/add" method="POST">
-
             <div class="form-group">
                 <label>측정 날짜</label>
                 <input type="date" name="date" required>
@@ -20,24 +16,19 @@
 
             <div class="form-group">
                 <label>체중 (kg)</label>
-                <input type="number" name="weight"
-                       step="0.1" min="0.1" required>
+                <input type="number" name="weight" step="0.1" min="0.1" required>
             </div>
 
             <div class="form-group">
                 <label>키 (cm)</label>
-                <input type="number" name="height"
-                       step="0.1" min="0.1" required>
+                <input type="number" name="height" step="0.1" min="0.1" required>
             </div>
 
             <button type="submit" class="green-btn modal-submit">
                 성장 기록 저장
             </button>
-
         </form>
-
     </section>
-
 </main>
 
 <%- include('./include/_footer') %>

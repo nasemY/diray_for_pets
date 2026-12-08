@@ -10,12 +10,11 @@
             <p>읽지 않은 알림 <%= unreadCount %>개</p>
         </div>
     </div>
+
     <div class="feed-list">
         <% if (notifications.length === 0) { %>
             <section class="summary-panel">
-                <%- include('./include/_empty', {
-                    message: "새로운 알림이 없습니다."
-                }) %>
+                <%- include('./include/_empty', { message: "새로운 알림이 없습니다." }) %>
             </section>
         <% } else { %>
             <% notifications.forEach(notification => { %>
@@ -41,8 +40,7 @@
                         </a>
                     </div>
                     <% if (notification.isRead === false) { %>
-                        <form action="/notifications/<%= notification._id %>?_method=PUT"
-                              method="POST">
+                        <form action="/notifications/<%= notification._id %>?_method=PUT" method="POST">
                             <button type="submit" class="green-btn">
                                 읽음 처리
                             </button>

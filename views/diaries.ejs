@@ -1,7 +1,6 @@
 <%- include('./include/_header') %>
 
 <main class="pet-main">
-
     <a href="/pets/<%= pet._id %>" class="back-link">
         <i class="fa-solid fa-arrow-left"></i> 반려동물 홈
     </a>
@@ -17,49 +16,35 @@
     </div>
 
     <% if (diaries.length === 0) { %>
-
         <section class="summary-panel">
             	<%- include('./include/_empty', { message: "등록된 기록이 없습니다." }) %>
         </section>
-
     <% } else { %>
-
         <div class="diary-grid">
-                    <% diaries.forEach(diary => { %>
-                        <a href="/pets/<%= pet._id %>/diaries/<%= diary._id %>" class="diary-card">                            <div class="diary-photo">
-            <% if (diary.images && diary.images.length > 0) { %>
-                <img src="<%= diary.images[0] %>" alt="<%= diary.title %>">
-            <% } else { %>
-                <i class="fa-regular fa-image"></i>
-            <% } %>
+            <% diaries.forEach(diary => { %>
+                <a href="/pets/<%= pet._id %>/diaries/<%= diary._id %>" class="diary-card">                            <div class="diary-photo">
+                    <% if (diary.images && diary.images.length > 0) { %>
+                        <img src="<%= diary.images[0] %>" alt="<%= diary.title %>">
+                    <% } else { %>
+                        <i class="fa-regular fa-image"></i>
+                    <% } %>
 
-        </div>
-
+                </div>
                     <div class="diary-info">
-
                         <span class="diary-category">
                             <%= diary.category %>
                         </span>
-
                         <h2><%= diary.title %></h2>
-
                         <p><%= diary.content %></p>
-
                         <div class="diary-meta">
                             <span><%= diary.authorName %></span>
                             <span><%= diary.date %></span>
                         </div>
-
                     </div>
-
                 </a>
-
             <% }); %>
-
         </div>
-
     <% } %>
-
 </main>
 
 <%- include('./include/_footer') %>

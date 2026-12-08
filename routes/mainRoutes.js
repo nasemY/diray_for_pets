@@ -14,31 +14,33 @@ function formatDate(year, month, day) {
     return `${year}-${monthText}-${dayText}`;
 }
 
+
+// 임시 데이터
 const pets = [
-  {
-    _id: "dubu",
-    name: "두부",
-    breed: "푸들",
-    gender: "여아",
-    age: 3,
-    weight: 4.2,
-  },
-  {
-    _id: "choco",
-    name: "초코",
-    breed: "닥스훈트",
-    gender: "남아",
-    age: 4,
-    weight: 6.1,
-  },
-  {
-    _id: "somi",
-    name: "솜이",
-    breed: "비숑프리제",
-    gender: "여아",
-    age: 2,
-    weight: 4.0,
-  },
+    {
+        _id: "dubu",
+        name: "두부",
+        breed: "푸들",
+        gender: "여아",
+        age: 3,
+        weight: 4.2
+    },
+    {
+        _id: "choco",
+        name: "초코",
+        breed: "닥스훈트",
+        gender: "남아",
+        age: 4,
+        weight: 6.1
+    },
+    {
+        _id: "somi",
+        name: "솜이",
+        breed: "비숑프리제",
+        gender: "여아",
+        age: 2,
+        weight: 4.0
+    }
 ];
 
 const notices = [
@@ -61,8 +63,8 @@ const notices = [
 ];
 
 const members = [
-  { name: "민지", role: "대표 보호자" },
-  { name: "지민", role: "보호자" },
+    { name: "민지", role: "대표 보호자" },
+    { name: "지민", role: "보호자" }
 ];
 
 const anniversaries = [
@@ -79,68 +81,67 @@ const anniversaries = [
 ];
 
 const careTasks = [
-  {
-    _id: "care1",
-    petId: "dubu",
-    year: 2026,
-    month: 11,
-    day: 29,
-    category: "식사 · 생활",
-    title: "아침 사료 주기",
-    member: "민지",
-    time: "08:00",
-    completed: true,
-  },
-  {
-    _id: "care2",
-    petId: "dubu",
-    year: 2026,
-    month: 11,
-    day: 29,
-    category: "산책 · 활동",
-    title: "저녁 산책",
-    member: "지민",
-    time: "18:00",
-    completed: false,
-  },
-  {
-    _id: "care3",
-    petId: "dubu",
-    year: 2026,
-    month: 11,
-    day: 29,
-    category: "건강 · 관리",
-    title: "양치하기",
-    member: "민지",
-    time: "20:00",
-    completed: false,
-  },
+    {
+        _id: "care1",
+        petId: "dubu",
+        year: 2026,
+        month: 11,
+        day: 29,
+        category: "식사 · 생활",
+        title: "아침 사료 주기",
+        member: "민지",
+        time: "08:00",
+        completed: true
+    },
+    {
+        _id: "care2",
+        petId: "dubu",
+        year: 2026,
+        month: 11,
+        day: 29,
+        category: "산책 · 활동",
+        title: "저녁 산책",
+        member: "지민",
+        time: "18:00",
+        completed: false
+    },
+    {
+        _id: "care3",
+        petId: "dubu",
+        year: 2026,
+        month: 11,
+        day: 29,
+        category: "건강 · 관리",
+        title: "양치하기",
+        member: "민지",
+        time: "20:00",
+        completed: false
+    }
 ];
 
-// 일상 및 여행 기록 임시 데이터
 const diaries = [
-  {
-    _id: "diary1",
-    petId: "dubu",
-    category: "일상",
-    title: "오늘의 산책",
-    date: "2026-11-29",
-    content: "두부와 함께 공원을 산책했다.",
-    authorName: "지민",
-    likes: 2,
-    images: ["/images/walk.jpg"],
-  },
-  {
-    _id: "diary2",
-    petId: "dubu",
-    category: "여행",
-    title: "바닷가 여행",
-    date: "2026-11-21",
-    content: "두부와 바닷가에 다녀왔다.",
-    authorName: "민지",
-    likes: 1,
-    images: ["/images/travel.jpg"],
-  },
+    {
+        _id: "diary1",
+        petId: "dubu",
+        category: "일상",
+        title: "오늘의 산책",
+        date: "2026-11-29",
+        content: "두부와 함께 공원을 산책했다.",
+        authorName: "지민",
+        likes: 2,
+        images: ["/images/walk.jpg"]
+    },
+    {
+        _id: "diary2",
+        petId: "dubu",
+        category: "여행",
+        title: "바닷가 여행",
+        date: "2026-11-21",
+        content: "두부와 바닷가에 다녀왔다.",
+        authorName: "민지",
+        likes: 1,
+        images: ["/images/travel.jpg"]
+    }
 ];
 
 const growthRecords = [
@@ -167,7 +168,6 @@ const comments = [
     }
 ];
 
-// 반려동물 동반 장소 임시 데이터
 const places = [
     {
         _id: "place1",
@@ -228,218 +228,182 @@ const notifications = [
     }
 ];
 
+
 // 가족 홈
 router.route("/family").get((req, res) => {
-  const recentNotices = [];
+    const recentNotices = [];
 
-  notices.forEach(notice => {
-    if (recentNotices.length < 2) {
-      recentNotices.push(notice);
-    }
-  });
+    notices.forEach(notice => {
+        if (recentNotices.length < 2) {
+            recentNotices.push(notice);
+        }
+    });
 
-  res.render("family", {
-    pets: pets,
-    notices: recentNotices,
-    members: members,
-      anniversaries: anniversaries
-  });
+    res.render("family", {
+        pets: pets,
+        notices: recentNotices,
+        members: members,
+        anniversaries: anniversaries
+    });
 });
 
 // 반려동물 등록 화면
 router.route("/pets/add").get((req, res) => {
-  res.render("addPet");
+    res.render("addPet");
 });
 
 // 반려동물 프로필 수정 화면
 router.route("/pets/:id/edit").get((req, res) => {
-  const pet = pets.find((pet) => pet._id === req.params.id);
-
-  if (!pet) {
-    return res.status(404).send("반려동물을 찾을 수 없습니다.");
-  }
-
-  res.render("updatePet", { pet: pet });
+    const pet = pets.find((pet) => pet._id === req.params.id);
+    if (!pet) {
+        return res.status(404).send("반려동물을 찾을 수 없습니다.");
+    }
+    res.render("updatePet", { pet: pet });
 });
 
 // 반려동물 전용 홈
 router.route("/pets/:id").get((req, res) => {
-  const pet = pets.find((pet) => pet._id === req.params.id);
+    const pet = pets.find((pet) => pet._id === req.params.id);
+    if (!pet) {
+        return res.status(404).send("반려동물을 찾을 수 없습니다.");
+    }
 
-  if (!pet) {
-    return res.status(404).send("반려동물을 찾을 수 없습니다.");
-  }
+    const today = new Date();
 
-  // 현재 날짜
-  const today = new Date();
+    const year = Number(req.query.year) || today.getFullYear();
+    const month = Number(req.query.month) || today.getMonth() + 1;
+    const firstDay = (new Date(year, month - 1, 1).getDay() + 6) % 7;
+    const lastDay = new Date(year, month, 0).getDate();
 
-  // URL에서 연도와 월 가져오기
-  const year = Number(req.query.year) || today.getFullYear();
-  const month = Number(req.query.month) || today.getMonth() + 1;
+    let day = Number(req.query.day) || today.getDate();
 
-  // 해당 월의 첫 번째 요일과 마지막 날짜
-  const firstDay = (new Date(year, month - 1, 1).getDay() + 6) % 7;
-  const lastDay = new Date(year, month, 0).getDate();
+    if (day < 1 || day > lastDay) {
+        day = 1;
+    }
+    const days = [];
+    for (let i = 0; i < firstDay; i++) {
+        days.push(0);
+    }
+    for (let i = 1; i <= lastDay; i++) {
+        days.push(i);
+    }
+    while (days.length % 7 !== 0) {
+        days.push(0);
+    }
 
-  // 선택한 날짜
-  let day = Number(req.query.day) || today.getDate();
+    const prev = new Date(year, month - 2, 1);
+    const next = new Date(year, month, 1);
 
-  if (day < 1 || day > lastDay) {
-    day = 1;
-  }
+    const weekdays = ["일", "월", "화", "수", "목", "금", "토"];
+    const weekday = weekdays[new Date(year, month - 1, day).getDay()];
 
-  // 캘린더 날짜 배열
-  const days = [];
+    const selectedTasks = [];
+    const previewTasks = [];
+    let completedCount = 0;
 
-  for (let i = 0; i < firstDay; i++) {
-    days.push(0);
-  }
-
-  for (let i = 1; i <= lastDay; i++) {
-    days.push(i);
-  }
-
-  // 마지막 줄의 빈칸
-  while (days.length % 7 !== 0) {
-    days.push(0);
-  }
-
-  // 이전 달과 다음 달
-  const prev = new Date(year, month - 2, 1);
-  const next = new Date(year, month, 1);
-
-  const weekdays = ["일", "월", "화", "수", "목", "금", "토"];
-  const weekday = weekdays[new Date(year, month - 1, day).getDay()];
-
-  // 선택한 날짜의 돌봄 일정
-  const selectedTasks = [];
-  const previewTasks = [];
-  let completedCount = 0;
-
-  careTasks.forEach(task => {
-      if (task.petId === pet._id &&
-          task.year === year &&
-          task.month === month &&
-          task.day === day) {
+    careTasks.forEach(task => {
+        if (task.petId === pet._id && task.year === year && task.month === month && task.day === day) {
             selectedTasks.push(task);
-              if (previewTasks.length < 3) {
-                  previewTasks.push(task);
-              }
-              if (task.completed === true) {
-                  completedCount++;
-              }
-          }
-      });
+            if (previewTasks.length < 3) {
+                previewTasks.push(task);
+            }
+            if (task.completed === true) {
+                completedCount++;
+            }
+        }
+    });
 
-  // 해당 반려동물의 최근 기록
-  const recentDiaries = [];
+    const recentDiaries = [];
 
-  diaries.forEach(diary => {
-      if (diary.petId === pet._id && recentDiaries.length < 2) {
-          recentDiaries.push(diary);
-      }
-  });
+    diaries.forEach(diary => {
+        if (diary.petId === pet._id && recentDiaries.length < 2) {
+            recentDiaries.push(diary);
+        }
+    });
 
-  res.render("pet", {
-      pet: pet,
-      year: year,
-      month: month,
-      day: day,
-      days: days,
-      weekday: weekday,
-      prev: prev,
-      next: next,
-      selectedTasks: selectedTasks,
-      completedCount: completedCount,
-      recentDiaries: recentDiaries,
-      selectedDate: formatDate(year, month, day),
-      previewTasks: previewTasks
-  });
+    res.render("pet", {
+        pet: pet,
+        year: year,
+        month: month,
+        day: day,
+        days: days,
+        weekday: weekday,
+        prev: prev,
+        next: next,
+        selectedTasks: selectedTasks,
+        completedCount: completedCount,
+        recentDiaries: recentDiaries,
+        selectedDate: formatDate(year, month, day),
+        previewTasks: previewTasks
+    });
 
 });
 
 // 돌봄 일정 등록 화면
 router.route("/pets/:id/care/add").get((req, res) => {
-  const pet = pets.find((pet) => pet._id === req.params.id);
-
-  if (!pet) {
-    return res.status(404).send("반려동물을 찾을 수 없습니다.");
-  }
-
-  res.render("addCare", {
-    pet: pet,
-    selectedDate: req.query.date || "",
-  });
+    const pet = pets.find((pet) => pet._id === req.params.id);
+    if (!pet) {
+        return res.status(404).send("반려동물을 찾을 수 없습니다.");
+    }
+    res.render("addCare", {
+        pet: pet,
+        selectedDate: req.query.date || ""
+    });
 });
 
 // 메모 수정 화면
 router.route("/pets/:id/memo/edit").get((req, res) => {
-  const pet = pets.find((pet) => pet._id === req.params.id);
-
-  if (!pet) {
-    return res.status(404).send("반려동물을 찾을 수 없습니다.");
-  }
-
-  res.render("updateMemo", { pet: pet });
+    const pet = pets.find((pet) => pet._id === req.params.id);
+    if (!pet) {
+        return res.status(404).send("반려동물을 찾을 수 없습니다.");
+    }
+    res.render("updateMemo", { pet: pet });
 });
 
 // 일상 및 여행 기록 목록
 router.route("/pets/:id/diaries").get((req, res) => {
-  const pet = pets.find((pet) => pet._id === req.params.id);
-  if (!pet) {
-    return res.status(404).send("반려동물을 찾을 수 없습니다.");
-  }
-
-  const petDiaries = [];
-  diaries.forEach(diary => {
-      if (diary.petId === pet._id) {
-          petDiaries.push(diary);
-      }
-  });
-
-  res.render("diaries", {
-    pet: pet,
-    diaries: petDiaries,
-  });
+    const pet = pets.find((pet) => pet._id === req.params.id);
+    if (!pet) {
+        return res.status(404).send("반려동물을 찾을 수 없습니다.");
+    }
+    const petDiaries = [];
+    diaries.forEach(diary => {
+        if (diary.petId === pet._id) {
+            petDiaries.push(diary);
+        }
+    });
+    res.render("diaries", {
+        pet: pet,
+        diaries: petDiaries
+    });
 });
 
 // 일상 및 여행 기록 작성 화면
 router.route("/pets/:id/diaries/add").get((req, res) => {
-  const pet = pets.find((pet) => pet._id === req.params.id);
-
-  if (!pet) {
-    return res.status(404).send("반려동물을 찾을 수 없습니다.");
-  }
-
-  res.render("addDiary", { pet: pet });
+    const pet = pets.find((pet) => pet._id === req.params.id);
+    if (!pet) {
+        return res.status(404).send("반려동물을 찾을 수 없습니다.");
+    }
+    res.render("addDiary", { pet: pet });
 });
 
 // 일상 및 여행 기록 수정 화면
 router.route("/pets/:id/diaries/:diaryId/edit").get((req, res) => {
-  const pet = pets.find((pet) => pet._id === req.params.id);
-
-  const diary = diaries.find(
-    (diary) =>
-      diary._id === req.params.diaryId && diary.petId === req.params.id,
-  );
-
-  if (!pet || !diary) {
-    return res.status(404).send("기록을 찾을 수 없습니다.");
-  }
-
-  res.render("updateDiary", {
-    pet: pet,
-    diary: diary,
-  });
+    const pet = pets.find((pet) => pet._id === req.params.id);
+    const diary = diaries.find((diary) => diary._id === req.params.diaryId && diary.petId === req.params.id);
+    if (!pet || !diary) {
+        return res.status(404).send("기록을 찾을 수 없습니다.");
+    }
+    res.render("updateDiary", {
+        pet: pet,
+        diary: diary
+    });
 });
 
 // 일상 및 여행 기록 상세 보기
 router.route("/pets/:id/diaries/:diaryId").get((req, res) => {
     const pet = pets.find(pet => pet._id === req.params.id);
-    const diary = diaries.find(diary =>
-        diary._id === req.params.diaryId &&
-        diary.petId === req.params.id
-    );
+    const diary = diaries.find(diary => diary._id === req.params.diaryId && diary.petId === req.params.id);
     if (!pet || !diary) {
         return res.status(404).send("기록을 찾을 수 없습니다.");
     }
@@ -488,36 +452,30 @@ router.route("/pets/:id/growth").get((req, res) => {
 
 // 성장 기록 추가 화면
 router.route("/pets/:id/growth/add").get((req, res) => {
-  const pet = pets.find((pet) => pet._id === req.params.id);
-
-  if (!pet) {
-    return res.status(404).send("반려동물을 찾을 수 없습니다.");
-  }
-
-  res.render("addGrowth", { pet: pet });
+    const pet = pets.find((pet) => pet._id === req.params.id);
+    if (!pet) {
+        return res.status(404).send("반려동물을 찾을 수 없습니다.");
+    }
+    res.render("addGrowth", { pet: pet });
 });
 
 // 가족 그룹 생성 및 참여 화면
 router.route("/groups").get((req, res) => {
-  res.render("groups");
+    res.render("groups");
 });
 
 // 돌봄 일정 전체 목록
 router.route("/pets/:id/care").get((req, res) => {
-
     const pet = pets.find(pet => pet._id === req.params.id);
-
     if (!pet) {
         return res.status(404).send("반려동물을 찾을 수 없습니다.");
     }
-
     const tasks = [];
     careTasks.forEach(task => {
         if (task.petId === pet._id) {
             tasks.push(task);
         }
     });
-
     res.render("careList", {
         pet: pet,
         tasks: tasks
@@ -526,20 +484,12 @@ router.route("/pets/:id/care").get((req, res) => {
 
 // 돌봄 일정 수정 화면
 router.route("/pets/:id/care/:careId/edit").get((req, res) => {
-
     const pet = pets.find(pet => pet._id === req.params.id);
-
-    const task = careTasks.find(task =>
-        task._id === req.params.careId &&
-        task.petId === req.params.id
-    );
-
+    const task = careTasks.find(task => task._id === req.params.careId && task.petId === req.params.id);
     if (!pet || !task) {
         return res.status(404).send("돌봄 일정을 찾을 수 없습니다.");
     }
-
     const selectedDate = formatDate(task.year, task.month, task.day);
-    
     res.render("updateCare", {
         pet: pet,
         task: task,
@@ -549,18 +499,11 @@ router.route("/pets/:id/care/:careId/edit").get((req, res) => {
 
 // 성장 기록 수정 화면
 router.route("/pets/:id/growth/:growthId/edit").get((req, res) => {
-
     const pet = pets.find(pet => pet._id === req.params.id);
-
-    const record = growthRecords.find(record =>
-        record._id === req.params.growthId &&
-        record.petId === req.params.id
-    );
-
+    const record = growthRecords.find(record => record._id === req.params.growthId && record.petId === req.params.id);
     if (!pet || !record) {
         return res.status(404).send("성장 기록을 찾을 수 없습니다.");
     }
-
     res.render("updateGrowth", {
         pet: pet,
         record: record
@@ -574,7 +517,6 @@ router.route("/feed").get((req, res) => {
         const pet = pets.find(pet => pet._id === diary.petId);
         let petName = "반려동물";
         let image = "";
-
         if (pet) {
             petName = pet.name;
         }
@@ -595,18 +537,14 @@ router.route("/feed").get((req, res) => {
 
     careTasks.forEach(task => {
         const pet = pets.find(pet => pet._id === task.petId);
-
         let petName = "반려동물";
         let status = "예정";
-
         if (pet) {
             petName = pet.name;
         }
-
         if (task.completed) {
             status = "완료";
         }
-
         feed.push({
             petName: petName,
             category: "돌봄",
@@ -635,8 +573,7 @@ router.route("/feed").get((req, res) => {
     const filteredFeed = [];
 
     feed.forEach(record => {
-        if (selectedCategory === "전체" ||
-            record.category === selectedCategory) {
+        if (selectedCategory === "전체" || record.category === selectedCategory) {
             filteredFeed.push(record);
         }
     });
@@ -656,20 +593,9 @@ router.route("/places").get((req, res) => {
     const keyword = String(req.query.keyword || "");
     const filteredPlaces = [];
     places.forEach(place => {
-
-        const categoryMatch =
-            selectedCategory === "전체" ||
-            place.category === selectedCategory;
-
-        const regionMatch =
-            selectedRegion === "전체" ||
-            place.region === selectedRegion;
-
-        const keywordMatch =
-            place.name.includes(keyword) ||
-            place.address.includes(keyword) ||
-            place.description.includes(keyword);
-
+        const categoryMatch = selectedCategory === "전체" || place.category === selectedCategory;
+        const regionMatch = selectedRegion === "전체" || place.region === selectedRegion;
+        const keywordMatch = place.name.includes(keyword) || place.address.includes(keyword) || place.description.includes(keyword);
         if (categoryMatch && regionMatch && keywordMatch) {
             filteredPlaces.push(place);
         }
@@ -691,9 +617,7 @@ router.route("/places/add").get((req, res) => {
 
 // 장소 상세 보기
 router.route("/places/:id").get((req, res) => {
-    const place = places.find(place =>
-        place._id === req.params.id
-    );
+    const place = places.find(place => place._id === req.params.id);
     if (!place) {
         return res.status(404).render("error", {
             statusCode: 404,
@@ -705,9 +629,7 @@ router.route("/places/:id").get((req, res) => {
 
 // 장소 수정 화면
 router.route("/places/:id/edit").get((req, res) => {
-    const place = places.find(place =>
-        place._id === req.params.id
-    );
+    const place = places.find(place => place._id === req.params.id);
     if (!place) {
         return res.status(404).render("error", {
             statusCode: 404,
@@ -729,9 +651,7 @@ router.route("/notices/add").get((req, res) => {
 
 // 가족 공지 상세 보기
 router.route("/notices/:id").get((req, res) => {
-    const notice = notices.find(notice =>
-        notice._id === req.params.id
-    );
+    const notice = notices.find(notice => notice._id === req.params.id );
     if (!notice) {
         return res.status(404).render("error", {
             statusCode: 404,
@@ -743,9 +663,7 @@ router.route("/notices/:id").get((req, res) => {
 
 // 가족 공지 수정 화면
 router.route("/notices/:id/edit").get((req, res) => {
-    const notice = notices.find(
-        notice => notice._id === req.params.id
-    );
+    const notice = notices.find(notice => notice._id === req.params.id);
     if (!notice) {
         return res.status(404).render("error", {
             statusCode: 404,
@@ -777,18 +695,13 @@ router.route("/anniversaries/add").get((req, res) => {
 
 // 기념일 수정 화면
 router.route("/anniversaries/:id/edit").get((req, res) => {
-
-    const anniversary = anniversaries.find(
-        item => item._id === req.params.id
-    );
-
+    const anniversary = anniversaries.find(item => item._id === req.params.id);
     if (!anniversary) {
         return res.status(404).render("error", {
             statusCode: 404,
             message: "기념일을 찾을 수 없습니다."
         });
     }
-
     res.render("updateAnniversary", {
         anniversary: anniversary
     });
@@ -810,15 +723,12 @@ router.route("/settings").get((req, res) => {
 
 // 알림 목록
 router.route("/notifications").get((req, res) => {
-
     let unreadCount = 0;
-
     notifications.forEach(notification => {
         if (notification.isRead === false) {
             unreadCount++;
         }
     });
-
     res.render("notifications", {
         notifications: notifications,
         unreadCount: unreadCount

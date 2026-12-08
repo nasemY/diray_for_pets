@@ -19,23 +19,19 @@
         <form action="/places" method="GET" class="place-search">
             <select name="category">
                 <% ["전체", "카페", "공원", "숙소", "식당"].forEach(category => { %>
-                    <option value="<%= category %>"
-                        <% if (selectedCategory === category) { %>selected<% } %>>
+                    <option value="<%= category %>" <% if (selectedCategory === category) { %>selected<% } %>>
                         <%= category %>
                     </option>
                 <% }); %>
             </select>
             <select name="region">
                 <% ["전체", "경북", "부산", "서울", "기타"].forEach(region => { %>
-                    <option value="<%= region %>"
-                        <% if (selectedRegion === region) { %>selected<% } %>>
+                    <option value="<%= region %>" <% if (selectedRegion === region) { %>selected<% } %>>
                         <%= region %>
                     </option>
                 <% }); %>
             </select>
-            <input type="text" name="keyword"
-                   placeholder="장소 이름 또는 주소 검색"
-                   value="<%= keyword %>">
+            <input type="text" name="keyword" placeholder="장소 이름 또는 주소 검색" value="<%= keyword %>">
             <button type="submit" class="green-btn">검색</button>
             <a href="/places" class="more-link">초기화</a>
         </form>
@@ -44,9 +40,7 @@
     <!-- 장소 목록 -->
     <% if (places.length === 0) { %>
         <section class="summary-panel">
-            <%- include('./include/_empty', {
-                message: "검색 조건에 맞는 장소가 없습니다."
-            }) %>
+            <%- include('./include/_empty', { message: "검색 조건에 맞는 장소가 없습니다." }) %>
         </section>
     <% } else { %>
         <div class="place-list-grid">

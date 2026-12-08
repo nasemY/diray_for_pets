@@ -7,13 +7,10 @@
     </a>
 
     <section class="form-panel">
-
         <span class="diary-category">
             <%= diary.category %>
         </span>
-
         <h1><%= diary.title %></h1>
-
         <div class="detail-meta">
             <span>
                 <i class="fa-solid fa-user"></i>
@@ -25,17 +22,12 @@
                 <%= diary.date %>
             </span>
         </div>
-
         <% if (diary.images && diary.images.length > 0) { %>
-
             <div class="detail-photos">
-
                 <% diary.images.forEach(image => { %>
                     <img src="<%= image %>" alt="기록 사진">
                 <% }); %>
-
             </div>
-
         <% } %>
 
         <div class="detail-content"><%= diary.content %></div>
@@ -44,8 +36,7 @@
                 <i class="fa-solid fa-paw"></i>
                 <span id="pawLikeCount"><%= diary.likes || 0 %></span>
             </button>
-            <a href="/pets/<%= pet._id %>/diaries/<%= diary._id %>/edit"
-            class="green-btn">
+            <a href="/pets/<%= pet._id %>/diaries/<%= diary._id %>/edit" class="green-btn">
                 <i class="fa-solid fa-pen"></i> 기록 수정
             </a>
             <form action="/pets/<%= pet._id %>/diaries/<%= diary._id %>?_method=DELETE" method="POST">
@@ -54,7 +45,6 @@
                 </button>
             </form>
         </div>
-
     </section>
 
     <!-- 댓글 영역 -->
@@ -76,8 +66,7 @@
                         <span><%= comment.date %></span>
                     </div>
                     <div class="comment-text"><%= comment.content %></div>
-                    <form action="/pets/<%= pet._id %>/diaries/<%= diary._id %>/comments/<%= comment._id %>?_method=DELETE"
-                        method="POST">
+                    <form action="/pets/<%= pet._id %>/diaries/<%= diary._id %>/comments/<%= comment._id %>?_method=DELETE" method="POST">
                         <button type="submit" class="comment-delete-btn">
                             삭제
                         </button>
@@ -87,19 +76,16 @@
         <% } %>
 
         <!-- 댓글 작성 -->
-        <form action="/pets/<%= pet._id %>/diaries/<%= diary._id %>/comments"
-            method="POST">
+        <form action="/pets/<%= pet._id %>/diaries/<%= diary._id %>/comments" method="POST">
             <div class="form-group">
                 <label>댓글 작성</label>
-                <textarea name="content" rows="3"
-                        placeholder="따뜻한 댓글을 남겨 주세요." required></textarea>
+                <textarea name="content" rows="3" placeholder="따뜻한 댓글을 남겨 주세요." required></textarea>
             </div>
             <button type="submit" class="green-btn modal-submit">
                 댓글 등록
             </button>
         </form>
     </section>
-
 </main>
 
 <%- include('./include/_footer') %>

@@ -11,10 +11,9 @@ const dbConnect = async () => {
     const connect = await mongoose.connect(process.env.DB_CONNECT);
     console.log("DB connected");
   } catch (err) {
-    console.log(err);
+      console.log(err);
   }
 };
 
 module.exports = dbConnect;
 
-// db 연결 파일

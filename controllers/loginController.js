@@ -1,18 +1,18 @@
 const asyncHandler = require("express-async-handler");
 const User = require("../models/userModel"); // ← 파일명 맞춤
 const bcrypt = require("bcrypt");
+
 require("dotenv").config();
+
 const jwt = require("jsonwebtoken");
 const jwtSecret = process.env.JWT_SECRET;
 
-// @desc 회원가입 화면
-// @route GET /register
+// 회원가입 화면
 const getRegister = (req, res) => {
   res.render("register");
 };
 
-// @desc 회원가입 처리
-// @route POST /register
+// 회원가입 처리
 const registerUser = asyncHandler(async (req, res) => {
   const { username, password, password2, name } = req.body;
 
@@ -26,20 +26,18 @@ const registerUser = asyncHandler(async (req, res) => {
   await User.create({
     username,
     password: hashedPassword,
-    name: name || username, // register.ejs에 name 필드가 없으면 아이디를 이름으로 사용
+    name: name || username,
   });
 
   res.redirect("/");
 });
 
-// @desc 로그인 화면
-// @route GET /
+// 로그인 화면
 const getlogin = (req, res) => {
   res.render("home");
 };
 
-// @desc 로그인 처리
-// @route POST /
+// 로그인 처리
 const loginUser = asyncHandler(async (req, res) => {
   const { username, password } = req.body;
 
@@ -62,8 +60,7 @@ const loginUser = asyncHandler(async (req, res) => {
   res.redirect("/family");
 });
 
-// @desc 로그아웃 처리
-// @route GET /logout
+// 로그아웃 처리
 const logout = (req, res) => {
   res.clearCookie("token");
   res.redirect("/");

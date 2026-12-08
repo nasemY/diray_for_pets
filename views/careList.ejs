@@ -13,6 +13,7 @@
             + 일정 추가
         </a>
     </div>
+
     <section class="summary-panel">
         <h2>
             <i class="fa-solid fa-list-check"></i> 돌봄 일정 내역
@@ -36,9 +37,7 @@
                     </thead>
 
                     <tbody>
-
                         <% tasks.forEach(task => { %>
-
                             <tr>
                                 <td>
                                     <%= task.year %>.<%= task.month %>.<%= task.day %>
@@ -51,24 +50,20 @@
 
                                 <td>
                                     <span class="care-status <% if (task.completed) { %>done<% } else { %>pending<% } %>">
-
                                         <% if (task.completed) { %>
                                             완료
                                         <% } else { %>
                                             예정
                                         <% } %>
-
                                     </span>
                                 </td>
 
                                 <td>
                                     <div class="care-actions">
-                                        <a href="/pets/<%= pet._id %>/care/<%= task._id %>/edit"
-                                           class="green-btn">
+                                        <a href="/pets/<%= pet._id %>/care/<%= task._id %>/edit" class="green-btn">
                                             수정
                                         </a>
-                                        <form action="/pets/<%= pet._id %>/care/<%= task._id %>?_method=DELETE"
-                                              method="POST">
+                                        <form action="/pets/<%= pet._id %>/care/<%= task._id %>?_method=DELETE" method="POST">
                                             <button type="submit" class="delete-btn">
                                                 삭제
                                             </button>
