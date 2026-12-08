@@ -82,13 +82,13 @@ const inviteCode = document.querySelector("#inviteCode");
 
 if (copyInviteCode && inviteCode) {
     copyInviteCode.addEventListener("click", () => {
-
         navigator.clipboard.writeText(inviteCode.textContent)
             .then(() => {
                 alert("초대 코드가 복사되었습니다.");
             })
             .catch(() => {
                 alert("코드를 직접 복사해 주세요.");
-            });
+            }
+        );
     });
 }

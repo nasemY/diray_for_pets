@@ -22,14 +22,15 @@
     <% } else { %>
         <div class="diary-grid">
             <% diaries.forEach(diary => { %>
-                <a href="/pets/<%= pet._id %>/diaries/<%= diary._id %>" class="diary-card">                            <div class="diary-photo">
-                    <% if (diary.images && diary.images.length > 0) { %>
-                        <img src="<%= diary.images[0] %>" alt="<%= diary.title %>">
-                    <% } else { %>
-                        <i class="fa-regular fa-image"></i>
-                    <% } %>
+                <a href="/pets/<%= pet._id %>/diaries/<%= diary._id %>" class="diary-card">
+                    <div class="diary-photo">
+                        <% if (diary.images && diary.images.length > 0) { %>
+                            <img src="<%= diary.images[0] %>" alt="<%= diary.title %>">
+                        <% } else { %>
+                            <i class="fa-regular fa-image"></i>
+                        <% } %>
+                    </div>
 
-                </div>
                     <div class="diary-info">
                         <span class="diary-category">
                             <%= diary.category %>

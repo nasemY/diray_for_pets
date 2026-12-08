@@ -40,14 +40,12 @@ const getlogin = (req, res) => {
 // 로그인 처리
 const loginUser = asyncHandler(async (req, res) => {
   const { username, password } = req.body;
-
   const user = await User.findOne({ username });
   if (!user) {
     return res.send(
       "<script>alert('일치하는 사용자가 없습니다.'); history.back();</script>",
     );
   }
-
   const isMatch = await bcrypt.compare(password, user.password);
   if (!isMatch) {
     return res.send(

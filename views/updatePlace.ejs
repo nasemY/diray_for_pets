@@ -17,8 +17,7 @@
                 <label>장소 유형</label>
                 <select name="category">
                     <% ["카페", "공원", "숙소", "식당"].forEach(category => { %>
-                        <option value="<%= category %>"
-                            <% if (place.category === category) { %>selected<% } %>>
+                        <option value="<%= category %>" <% if (place.category === category) { %>selected<% } %>>
                             <%= category %>
                         </option>
                     <% }); %>

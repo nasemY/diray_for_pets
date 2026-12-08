@@ -24,6 +24,7 @@
                     </option>
                 <% }); %>
             </select>
+
             <select name="region">
                 <% ["전체", "경북", "부산", "서울", "기타"].forEach(region => { %>
                     <option value="<%= region %>" <% if (selectedRegion === region) { %>selected<% } %>>
@@ -31,6 +32,7 @@
                     </option>
                 <% }); %>
             </select>
+            
             <input type="text" name="keyword" placeholder="장소 이름 또는 주소 검색" value="<%= keyword %>">
             <button type="submit" class="green-btn">검색</button>
             <a href="/places" class="more-link">초기화</a>

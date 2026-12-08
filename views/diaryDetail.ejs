@@ -1,7 +1,6 @@
 <%- include('./include/_header') %>
 
 <main class="form-page">
-
     <a href="/pets/<%= pet._id %>/diaries" class="back-link">
         <i class="fa-solid fa-arrow-left"></i> 기록 목록
     </a>
@@ -22,6 +21,7 @@
                 <%= diary.date %>
             </span>
         </div>
+
         <% if (diary.images && diary.images.length > 0) { %>
             <div class="detail-photos">
                 <% diary.images.forEach(image => { %>
@@ -40,7 +40,7 @@
                 <i class="fa-solid fa-pen"></i> 기록 수정
             </a>
             <form action="/pets/<%= pet._id %>/diaries/<%= diary._id %>?_method=DELETE" method="POST">
-                      <button type="submit" class="delete-btn">
+                <button type="submit" class="delete-btn">
                     <i class="fa-solid fa-trash"></i> 기록 삭제
                 </button>
             </form>
@@ -65,6 +65,7 @@
                         </strong>
                         <span><%= comment.date %></span>
                     </div>
+
                     <div class="comment-text"><%= comment.content %></div>
                     <form action="/pets/<%= pet._id %>/diaries/<%= diary._id %>/comments/<%= comment._id %>?_method=DELETE" method="POST">
                         <button type="submit" class="comment-delete-btn">
@@ -81,6 +82,7 @@
                 <label>댓글 작성</label>
                 <textarea name="content" rows="3" placeholder="따뜻한 댓글을 남겨 주세요." required></textarea>
             </div>
+            
             <button type="submit" class="green-btn modal-submit">
                 댓글 등록
             </button>
