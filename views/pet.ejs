@@ -7,7 +7,11 @@
 
     <section class="pet-profile">
         <div class="profile-photo">
-            <i class="fa-solid fa-paw"></i>
+            <% if (pet.photo) { %>
+                <img src="<%= pet.photo %>" alt="<%= pet.name %>" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;">
+            <% } else { %>
+                <i class="fa-solid fa-paw"></i>
+            <% } %>
         </div>
         <div class="profile-info">
             <h1><%= pet.name %></h1>

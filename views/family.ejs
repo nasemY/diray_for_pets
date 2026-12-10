@@ -25,7 +25,11 @@
                         반려동물 가족증
                     </div>
                     <div class="pet-photo">
-                        <i class="fa-solid fa-paw"></i>
+                        <% if (pet.photo) { %>
+                            <img src="<%= pet.photo %>" alt="<%= pet.name %>" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;">
+                        <% } else { %>
+                            <i class="fa-solid fa-paw"></i>
+                        <% } %>
                     </div>
                     <h2><%= pet.name %></h2>
                     <p>
@@ -83,7 +87,7 @@
 
         <!-- 가족 구성원 -->
         <section class="summary-panel">
-            <h2><i class="fa-solid fa-users"></i> 우리 가족</h2>
+            <h2> <a href="/groups"><i class="fa-solid fa-users"></i> 우리 가족</a></h2>
             <div class="member-list">
                 <% members.forEach(member => { %>
                     <div class="member">
@@ -93,7 +97,7 @@
                     </div>
                 <% }); %>
             </div>
-            <a href="/family/members" class="more-link">
+            <a href="/groups" class="more-link">
                 가족 관리 및 초대 →
             </a>
         </section>
