@@ -1,10 +1,12 @@
-// routes/petRoutes.js
 const express = require("express");
 const router = express.Router();
 const path = require("path");
 const fs = require("fs");
 const multer = require("multer");
 const Pet = require("../models/petModel");
+
+const { validateObjectIds } = require("../middlewares/errorHandler");
+const checkPetAccess = require("../middlewares/checkPetAccess");
 
 const {
   getAddPetPage,
@@ -26,6 +28,7 @@ const {
   deleteDiary,
   createComment,
   deleteComment,
+  toggleDiaryLike,
 } = require("../controllers/diaryController");
 
 const {
@@ -71,6 +74,8 @@ const uploadDiary = createUploader("diaries");
 // ==========================================
 router.get("/add", getAddPetPage);
 router.post("/add", uploadPet.single("photo"), createPet);
+
+router.use("/:id", validateObjectIds, checkPetAccess);
 
 // ==========================================
 // 2. 일상 · 여행 기록 CRUD & 댓글 (다중 이미지 업로드)
@@ -133,5 +138,10 @@ router.delete("/:id", deletePet);
 // ==========================================
 router.get("/:id/memo/edit", getEditMemoPage);
 router.put("/:id/memo", updateMemo);
+
+// ==========================================
+// 8. 좋아요 토글 라우트 연결
+// ==========================================
+router.post("/:id/diaries/:diaryId/like", toggleDiaryLike);
 
 module.exports = router;

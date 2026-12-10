@@ -3,6 +3,7 @@ const asyncHandler = require("express-async-handler");
 const Diary = require("../models/diaryModel");
 const Pet = require("../models/petModel");
 const User = require("../models/userModel");
+const { createFamilyNotification } = require("./notificationController");
 
 const alertBack = (res, message) =>
   res.send(`<script>alert('${message}'); history.back();</script>`);
@@ -64,6 +65,14 @@ const createDiary = asyncHandler(async (req, res) => {
     images: imagePaths,
   });
 
+  await createFamilyNotification({
+    groupId: pet.groupId,
+    actorUserId: req.user.id,
+    title: `${pet.name}의 새로운 ${createdDiary.category} 기록`,
+    content: `${authorName}님이 "${createdDiary.title}" 기록을 남겼습니다.`,
+    url: `/pets/${pet._id}/diaries/${createdDiary._id}`,
+  });
+
   res.redirect(`/pets/${pet._id}/diaries`);
 });
 
@@ -77,10 +86,44 @@ const getDiaryDetail = asyncHandler(async (req, res) => {
     return alertBack(res, "기록을 찾을 수 없습니다.");
   }
 
+  const isLiked = (diary.likedBy || []).some(
+    (userId) => userId.toString() === req.user.id,
+  );
+
   res.render("diaryDetail", {
     pet,
     diary,
     comments: diary.comments || [],
+    isLiked,
+  });
+});
+
+// @desc 발바닥(좋아요) 카운트 토글
+// @route POST /pets/:id/diaries/:diaryId/like
+const toggleDiaryLike = asyncHandler(async (req, res) => {
+  const diary = await Diary.findById(req.params.diaryId);
+  if (!diary) {
+    return res
+      .status(404)
+      .json({ ok: false, message: "기록을 찾을 수 없습니다." });
+  }
+
+  const userId = req.user.id;
+  const alreadyLiked = diary.likedBy.some((id) => id.toString() === userId);
+
+  if (alreadyLiked) {
+    diary.likedBy = diary.likedBy.filter((id) => id.toString() !== userId);
+  } else {
+    diary.likedBy.push(userId);
+  }
+
+  diary.likes = diary.likedBy.length;
+  await diary.save();
+
+  res.json({
+    ok: true,
+    likes: diary.likes,
+    liked: !alreadyLiked,
   });
 });
 
@@ -173,4 +216,5 @@ module.exports = {
   deleteDiary,
   createComment,
   deleteComment,
+  toggleDiaryLike,
 };

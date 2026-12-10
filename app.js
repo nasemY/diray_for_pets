@@ -2,11 +2,13 @@ const express = require("express");
 const cookieParser = require("cookie-parser");
 const dbConnect = require("./config/dbConnect");
 const checkLogin = require("./middlewares/checkLogin");
+const { notFoundHandler, errorHandler } = require("./middlewares/errorHandler");
 const mainRoutes = require("./routes/mainRoutes");
 const loginRoutes = require("./routes/loginRoutes");
 const groupRoutes = require("./routes/groupRoutes");
 const petRoutes = require("./routes/petRoutes");
 const methodOverride = require("method-override");
+
 const path = require("path");
 const fs = require("fs");
 
@@ -39,6 +41,10 @@ app.use("/", checkLogin);
 app.use("/groups", groupRoutes);
 app.use("/pets", petRoutes);
 app.use("/", mainRoutes);
+
+//  모든 라우터 뒤에 404 및 전역 에러 핸들러 배치
+app.use(notFoundHandler);
+app.use(errorHandler);
 
 // 서버 실행
 app.listen(port, () => {

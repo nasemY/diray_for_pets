@@ -32,7 +32,7 @@
 
         <div class="detail-content"><%= diary.content %></div>
         <div class="detail-actions">
-            <button type="button" id="pawLikeButton" class="paw-like-btn">
+            <button type="button" id="pawLikeButton" class="paw-like-btn <%= isLiked ? 'active' : '' %>">
                 <i class="fa-solid fa-paw"></i>
                 <span id="pawLikeCount"><%= diary.likes || 0 %></span>
             </button>
@@ -88,6 +88,30 @@
             </button>
         </form>
     </section>
+
+    
 </main>
+<script>
+  const pawBtn = document.getElementById("pawLikeButton");
+  const pawCount = document.getElementById("pawLikeCount");
+
+  if (pawBtn) {
+    pawBtn.addEventListener("click", async () => {
+      try {
+        const res = await fetch(
+          "/pets/<%= pet._id %>/diaries/<%= diary._id %>/like",
+          { method: "POST" }
+        );
+        const data = await res.json();
+        if (data.ok) {
+          pawCount.textContent = data.likes;
+          pawBtn.classList.toggle("active", data.liked);
+        }
+      } catch (err) {
+        console.error("좋아요 처리 오류:", err);
+      }
+    });
+  }
+</script>
 
 <%- include('./include/_footer') %>

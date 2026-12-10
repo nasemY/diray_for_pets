@@ -41,7 +41,17 @@ const diarySchema = new mongoose.Schema(
       type: [String],
       default: [],
     },
+    likes: {
+      type: Number,
+      default: 0,
+    },
+    likedBy: {
+      type: [mongoose.Schema.Types.ObjectId],
+      ref: "User",
+      default: [],
+    },
   },
+
   { timestamps: true },
 );
 

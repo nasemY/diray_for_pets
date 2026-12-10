@@ -1,8 +1,8 @@
-// controllers/careController.js
 const asyncHandler = require("express-async-handler");
 const Care = require("../models/careModel");
 const Pet = require("../models/petModel");
 const User = require("../models/userModel");
+const { createFamilyNotification } = require("./notificationController");
 
 const alertBack = (res, message) =>
   res.send(`<script>alert('${message}'); history.back();</script>`);
@@ -74,6 +74,14 @@ const createCare = asyncHandler(async (req, res) => {
     day,
     time: time || "",
     completed: false,
+  });
+
+  await createFamilyNotification({
+    groupId: pet.groupId,
+    actorUserId: req.user.id,
+    title: "새로운 돌봄 일정 등록",
+    content: `${pet.name}의 "${title.trim()}" (${date}) 일정이 등록되었습니다.`,
+    url: `/pets/${pet._id}/care`,
   });
 
   res.redirect(`/pets/${pet._id}/care`);
