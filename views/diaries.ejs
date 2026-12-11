@@ -39,7 +39,9 @@
                         <p><%= diary.content %></p>
                         <div class="diary-meta">
                             <span><%= diary.authorName %></span>
-                            <span><%= diary.date %></span>
+                            <span>
+                                <%- include('./include/_diaryDate', { date: diary.date }) %>
+                            </span>
                         </div>
                     </div>
                 </a>
