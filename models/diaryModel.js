@@ -1,5 +1,27 @@
-// models/diaryModel.js
 const mongoose = require("mongoose");
+
+const commentSchema = new mongoose.Schema(
+  {
+    author: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
+    authorName: {
+      type: String,
+      required: true,
+    },
+    content: {
+      type: String,
+      required: [true, "댓글 내용을 입력해 주세요."],
+      trim: true,
+    },
+    date: {
+      type: String, // YYYY-MM-DD
+    },
+  },
+  { timestamps: true },
+);
 
 const diarySchema = new mongoose.Schema(
   {
@@ -48,6 +70,10 @@ const diarySchema = new mongoose.Schema(
     likedBy: {
       type: [mongoose.Schema.Types.ObjectId],
       ref: "User",
+      default: [],
+    },
+    comments: {
+      type: [commentSchema],
       default: [],
     },
   },

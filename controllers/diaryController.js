@@ -172,19 +172,31 @@ const deleteDiary = asyncHandler(async (req, res) => {
 // @desc 댓글 작성
 // @route POST /pets/:id/diaries/:diaryId/comments
 const createComment = asyncHandler(async (req, res) => {
+  const { content } = req.body;
+  if (!content || !content.trim()) {
+    return alertBack(res, "댓글 내용을 입력해 주세요.");
+  }
+
   const diary = await Diary.findById(req.params.diaryId);
-  if (!diary) return alertBack(res, "기록을 찾을 수 없습니다.");
+  if (!diary) {
+    return alertBack(res, "기록을 찾을 수 없습니다.");
+  }
 
-  const content = (req.body.content || "").trim();
-  if (!content) return alertBack(res, "댓글 내용을 입력해 주세요.");
+  const user = await User.findById(req.user.id);
+  const authorName = user?.name || req.user.name || "보호자";
 
-  const authorName = await getAuthorName(req.user.id);
-  const today = new Date().toISOString().split("T")[0];
+  const now = new Date();
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+
+  // 기존 문서에 comments 필드가 없을 경우 대비
+  if (!Array.isArray(diary.comments)) {
+    diary.comments = [];
+  }
 
   diary.comments.push({
     author: req.user.id,
     authorName,
-    content,
+    content: content.trim(),
     date: today,
   });
 
