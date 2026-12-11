@@ -49,20 +49,33 @@ const createDiary = asyncHandler(async (req, res) => {
     return alertBack(res, "날짜, 제목, 내용을 모두 입력해 주세요.");
   }
 
-  const authorName = await getAuthorName(req.user.id);
-  const imagePaths = (req.files || []).map(
-    (file) => `/uploads/diaries/${file.filename}`,
-  );
+  const user = await User.findById(req.user.id);
+  const authorName = user?.name || req.user.name || "보호자";
 
-  await Diary.create({
+  let images = [];
+  if (Array.isArray(req.files) && req.files.length > 0) {
+    images = req.files.map((file) => `/uploads/${file.filename}`);
+  } else if (req.file) {
+    images = [`/uploads/${req.file.filename}`];
+  }
+
+  const createdDiary = await Diary.create({
     petId: pet._id,
     author: req.user.id,
     authorName,
     category: category || "일상",
-    date,
     title: title.trim(),
     content: content.trim(),
-    images: imagePaths,
+    date,
+    images,
+  });
+
+  await createFamilyNotification({
+    groupId: pet.groupId,
+    actorUserId: req.user.id,
+    title: `${pet.name}의 새로운 ${createdDiary.category} 기록`,
+    content: `${authorName}님이 "${createdDiary.title}" 기록을 남겼습니다.`,
+    url: `/pets/${pet._id}/diaries/${createdDiary._id}`,
   });
 
   await createFamilyNotification({
