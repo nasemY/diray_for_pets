@@ -5,6 +5,7 @@ const router = express.Router();
 const Pet = require("../models/petModel");
 const Notice = require("../models/noticeModel");
 const Anniversary = require("../models/anniversaryModel");
+const Place = require("../models/placeModel");
 
 const {
   getAnniversaries,
@@ -51,6 +52,9 @@ router.route("/family").get(async (req, res) => {
     const recentNotices = await Notice.find({ groupId: group._id })
       .sort({ date: -1, createdAt: -1 })
       .limit(2);
+      const recentPlaces = await Place.find({ groupId: group._id })
+        .sort({ createdAt: -1 })
+        .limit(2);
     const groupMembers = formatMembers(group);
     const groupPets = await Pet.find({ groupId: group._id });
     const groupAnniversaries = await Anniversary.find({
@@ -62,6 +66,7 @@ router.route("/family").get(async (req, res) => {
     res.render("family", {
       pets: groupPets,
       notices: recentNotices,
+      places: recentPlaces,
       members: groupMembers,
       inviteCode: group.inviteCode,
       groupName: group.name,
