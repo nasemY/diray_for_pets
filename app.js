@@ -23,6 +23,7 @@ dbConnect();
 
 // 정적 파일 등록
 app.use(express.static(path.join(__dirname, "public")));
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 // 미들웨어 등록
 app.use(express.json());

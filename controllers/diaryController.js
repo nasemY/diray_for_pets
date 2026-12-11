@@ -52,6 +52,13 @@ const createDiary = asyncHandler(async (req, res) => {
   const user = await User.findById(req.user.id);
   const authorName = user?.name || req.user.name || "보호자";
 
+  const toWebPath = (file) => {
+    const normalized = file.path.replace(/\\/g, "/"); // Windows 역슬래시(\)를 슬래시(/)로 변환
+    const idx = normalized.indexOf("/uploads/");
+    if (idx !== -1) return normalized.slice(idx); // 예: /uploads/diaries/173...jpg
+    return `/uploads/${file.filename}`;
+  };
+
   let images = [];
   if (Array.isArray(req.files) && req.files.length > 0) {
     images = req.files.map((file) => `/uploads/${file.filename}`);
