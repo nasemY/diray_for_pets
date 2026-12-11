@@ -1,12 +1,11 @@
-// routes/mainRoutes.js
 const express = require("express");
 const { getMyGroup, formatMembers } = require("../controllers/groupController");
 const { getMainFeed } = require("../controllers/feedController");
 const router = express.Router();
 const Pet = require("../models/petModel");
 const Notice = require("../models/noticeModel");
-
 const Anniversary = require("../models/anniversaryModel");
+
 const {
   getAnniversaries,
   getAddAnniversaryPage,
@@ -73,6 +72,7 @@ router.route("/family").get(async (req, res) => {
     res.status(500).send("가족 홈을 불러오는 중 오류가 발생했습니다.");
   }
 });
+
 // ==========================================
 // 2. 메인 통합 피드 (DB 연동: 일상 + 여행 + 돌봄 최신순 병합)
 // ==========================================
@@ -93,138 +93,7 @@ router.route("/family/members").get(async (req, res) => {
 });
 
 // ==========================================
-// 4. 장소 / 공지 / 기념일 / 마이페이지 / 알림
-// ==========================================
-router.route("/places").get((req, res) => {
-  const selectedCategory = req.query.category || "전체";
-  const selectedRegion = req.query.region || "전체";
-  const keyword = String(req.query.keyword || "");
-  const filteredPlaces = places.filter((place) => {
-    const categoryMatch =
-      selectedCategory === "전체" || place.category === selectedCategory;
-    const regionMatch =
-      selectedRegion === "전체" || place.region === selectedRegion;
-    const keywordMatch =
-      place.name.includes(keyword) ||
-      place.address.includes(keyword) ||
-      place.description.includes(keyword);
-    return categoryMatch && regionMatch && keywordMatch;
-  });
-
-  res.render("places", {
-    places: filteredPlaces,
-    selectedCategory,
-    selectedRegion,
-    keyword,
-  });
-});
-
-router.route("/places/add").get((req, res) => res.render("addPlace"));
-
-router.route("/places/:id").get((req, res) => {
-  const place = places.find((p) => p._id === req.params.id);
-  if (!place) {
-    return res.status(404).render("error", {
-      statusCode: 404,
-      message: "등록된 장소를 찾을 수 없습니다.",
-    });
-  }
-  res.render("placeDetail", { place });
-});
-
-router.route("/places/:id/edit").get((req, res) => {
-  const place = places.find((p) => p._id === req.params.id);
-  if (!place) {
-    return res.status(404).render("error", {
-      statusCode: 404,
-      message: "등록된 장소를 찾을 수 없습니다.",
-    });
-  }
-  res.render("updatePlace", { place });
-});
-
-router.route("/notices").get((req, res) => res.render("notices", { notices }));
-router.route("/notices/add").get((req, res) => res.render("addNotice"));
-
-router.route("/notices/:id").get((req, res) => {
-  const notice = notices.find((n) => n._id === req.params.id);
-  if (!notice) {
-    return res.status(404).render("error", {
-      statusCode: 404,
-      message: "게시물을 찾을 수 없습니다.",
-    });
-  }
-  res.render("noticeDetail", { notice });
-});
-
-router.route("/notices/:id/edit").get((req, res) => {
-  const notice = notices.find((n) => n._id === req.params.id);
-  if (!notice) {
-    return res.status(404).render("error", {
-      statusCode: 404,
-      message: "게시물을 찾을 수 없습니다.",
-    });
-  }
-  res.render("updateNotice", { notice });
-});
-
-router
-  .route("/anniversaries")
-  .get((req, res) => res.render("anniversaries", { anniversaries }));
-router
-  .route("/anniversaries/add")
-  .get((req, res) => res.render("addAnniversary"));
-router.route("/anniversaries/:id/edit").get((req, res) => {
-  const anniversary = anniversaries.find((item) => item._id === req.params.id);
-  if (!anniversary) {
-    return res.status(404).render("error", {
-      statusCode: 404,
-      message: "기념일을 찾을 수 없습니다.",
-    });
-  }
-  res.render("updateAnniversary", { anniversary });
-});
-
-router.route("/mypage").get((req, res) => {
-  res.render("mypage", {
-    user: {
-      username: req.user?.username || "jimin",
-      name: req.user?.name || "지민",
-    },
-  });
-});
-
-// routes/mainRoutes.js 내 /places 라우트 보완
-router.route("/places").get((req, res) => {
-  const selectedCategory = req.query.category || "전체";
-  const selectedRegion = req.query.region || "전체";
-  const keyword = String(req.query.keyword || "").trim();
-  const lowerKeyword = keyword.toLowerCase();
-
-  const filteredPlaces = places.filter((place) => {
-    const categoryMatch =
-      selectedCategory === "전체" || place.category === selectedCategory;
-    const regionMatch =
-      selectedRegion === "전체" || place.region === selectedRegion;
-    const keywordMatch =
-      !lowerKeyword ||
-      place.name.toLowerCase().includes(lowerKeyword) ||
-      place.address.toLowerCase().includes(lowerKeyword) ||
-      place.description.toLowerCase().includes(lowerKeyword);
-
-    return categoryMatch && regionMatch && keywordMatch;
-  });
-
-  res.render("places", {
-    places: filteredPlaces,
-    selectedCategory,
-    selectedRegion,
-    keyword,
-  });
-});
-
-// ==========================================
-// 가족 공지 · 소통 CRUD (DB 연동)
+// 4. 가족 공지 · 소통 CRUD (DB 연동)
 // ==========================================
 router.get("/notices", getNotices);
 router.get("/notices/add", getAddNoticePage);
@@ -235,7 +104,7 @@ router.put("/notices/:id", updateNotice);
 router.delete("/notices/:id", deleteNotice);
 
 // ==========================================
-// 반려동물 동반 장소 CRUD & 검색 (DB 연동)
+// 5. 반려동물 동반 장소 CRUD & 검색 (DB 연동)
 // ==========================================
 router.get("/places", getPlaces);
 router.get("/places/add", getAddPlacePage);
@@ -246,7 +115,7 @@ router.put("/places/:id", updatePlace);
 router.delete("/places/:id", deletePlace);
 
 // ==========================================
-// 우리 가족 기념일 CRUD (DB 연동)
+// 6. 우리 가족 기념일 CRUD (DB 연동)
 // ==========================================
 router.get("/anniversaries", getAnniversaries);
 router.get("/anniversaries/add", getAddAnniversaryPage);
@@ -256,18 +125,23 @@ router.put("/anniversaries/:id", updateAnniversary);
 router.delete("/anniversaries/:id", deleteAnniversary);
 
 // ==========================================
-// 알림 목록 및 읽음 처리 (DB 연동)
+// 7. 알림 목록 및 읽음 처리 (DB 연동)
 // ==========================================
 router.get("/notifications", getNotifications);
 router.put("/notifications/:id", markNotificationRead);
 
-router.route("/settings").get((req, res) => res.render("settings"));
-
-router.route("/notifications").get((req, res) => {
-  const unreadCount = notifications.filter((n) => !n.isRead).length;
-  res.render("notifications", { notifications, unreadCount });
+// ==========================================
+// 8. 마이페이지 / 설정
+// ==========================================
+router.route("/mypage").get((req, res) => {
+  res.render("mypage", {
+    user: {
+      username: req.user?.username || "jimin",
+      name: req.user?.name || "지민",
+    },
+  });
 });
 
-router.get("/feed", getMainFeed);
+router.route("/settings").get((req, res) => res.render("settings"));
 
 module.exports = router;
