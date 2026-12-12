@@ -69,20 +69,27 @@
 
         <!-- 장소 공유 -->
         <section class="summary-panel">
-            <h2><i class="fa-solid fa-location-dot"></i> 함께 가기 좋은 장소</h2>
-            <div class="place-grid">
-                <div class="place-card">
-                    <i class="fa-solid fa-mug-hot"></i>
-                    <p>강아지 동반 카페</p>
+            <h2>
+                <i class="fa-solid fa-location-dot"></i> 함께 가기 좋은 장소
+            </h2>
+
+            <% if (places.lengh === 0) { %>
+                <p>등록된 장소가 없습니다.</p>
+            <% } %>
+
+            <% places.forEach(place => { %>
+                <div class="notice-item">
+                    <i class="fa-solid fa-map-pin"></i>
+                    <span>
+                        <strong><%= place.name %></strong>
+                        · <%= place.region %> · <%= place.category %>
+                    </span>
                 </div>
-                <a href="/places" class="more-link">
-                    장소 더보기 →
-                </a>
-                <div class="place-card">
-                    <i class="fa-solid fa-tree"></i>
-                    <p>산책하기 좋은 공원</p>
-                </div>
-            </div>
+            <% }); %>
+
+            <a href="/places" class="more-link">
+                장소 더보기 →
+            </a>
         </section>
 
         <!-- 가족 구성원 -->
