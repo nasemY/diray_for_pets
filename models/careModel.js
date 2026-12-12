@@ -1,4 +1,3 @@
-// models/careModel.js
 const mongoose = require("mongoose");
 
 const careSchema = new mongoose.Schema(

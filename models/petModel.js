@@ -52,7 +52,6 @@ const petSchema = new mongoose.Schema(
   },
 );
 
-// 생일(birthday)로부터 현재 나이(살) 자동 계산 -> EJS에서 pet.age로 바로 사용 가능
 petSchema.virtual("age").get(function () {
   if (!this.birthday) return 0;
   const today = new Date();

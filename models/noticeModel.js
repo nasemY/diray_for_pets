@@ -1,4 +1,3 @@
-// models/noticeModel.js
 const mongoose = require("mongoose");
 
 const noticeSchema = new mongoose.Schema(
@@ -15,7 +14,7 @@ const noticeSchema = new mongoose.Schema(
     },
     name: {
       type: String,
-      required: true, // EJS에서 notice.name으로 출력
+      required: true,
     },
     category: {
       type: String,

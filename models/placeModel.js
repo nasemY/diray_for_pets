@@ -1,4 +1,3 @@
-// models/placeModel.js
 const mongoose = require("mongoose");
 
 const placeSchema = new mongoose.Schema(

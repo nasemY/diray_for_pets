@@ -1,4 +1,3 @@
-// models/anniversaryModel.js
 const mongoose = require("mongoose");
 
 const anniversarySchema = new mongoose.Schema(

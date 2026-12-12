@@ -1,4 +1,3 @@
-// models/growthModel.js
 const mongoose = require("mongoose");
 
 const growthSchema = new mongoose.Schema(

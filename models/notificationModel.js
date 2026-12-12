@@ -1,4 +1,3 @@
-// models/notificationModel.js
 const mongoose = require("mongoose");
 
 const notificationSchema = new mongoose.Schema(
@@ -26,7 +25,7 @@ const notificationSchema = new mongoose.Schema(
       default: "/family",
     },
     date: {
-      type: String, // YYYY-MM-DD
+      type: String,
       required: true,
     },
     isRead: {
